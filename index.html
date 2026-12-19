@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2742">
+<title>شركتك — إدارة الشركة</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#eef1f5;color:#16222e;font-family:Tahoma,"Segoe UI",Arial,"Noto Naskh Arabic",sans-serif;font-size:14px;line-height:1.6;-webkit-text-size-adjust:100%}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;display:inline-block}
+h1,h2,h3,h4{margin:0;font-weight:700}
+button{font-family:inherit}
+/* ---------- top bar ---------- */
+.topbar{background:#0f2742;color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;border-radius:9px;background:#1c4b7a;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#dbeafe;flex:0 0 auto}
+.brand-t{min-width:0}
+.brand-name{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+.brand-sub{font-size:11px;color:#9db4cd;white-space:nowrap}
+.gear{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#dbe7f5;border-radius:9px;padding:7px 11px;font-size:12px;cursor:pointer}
+.gear:active{background:rgba(255,255,255,.18)}
+/* ---------- tabs ---------- */
+.tabs{background:#fff;border-bottom:1px solid #dfe5ec;position:sticky;top:54px;z-index:19;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none;height:0}
+.tabs-in{display:inline-flex;gap:2px;padding:0 8px;min-width:100%}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:#5b6b7c;padding:11px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tab.on{color:#0f2742;border-bottom-color:#1c4b7a}
+/* ---------- layout ---------- */
+.wrap{max-width:1024px;margin:0 auto;padding:14px 12px 40px}
+.card{background:#fff;border:1px solid #dfe5ec;border-radius:12px;padding:14px;margin-bottom:12px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.card-h h3{font-size:14px;color:#0f2742}
+.muted{color:#6b7c8f;font-size:12px}
+.tiny{font-size:11px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row+.row{margin-top:8px}
+.sep{height:1px;background:#eef1f5;margin:10px 0}
+.pill{display:inline-block;background:#eef2f7;color:#41556b;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600}
+.pill.g{background:#e6f4ec;color:#0d7a4a}
+.pill.r{background:#fdeceb;color:#b42318}
+.pill.b{background:#e8effa;color:#1c4b7a}
+/* ---------- status banner ---------- */
+.banner{border-radius:14px;padding:16px;margin-bottom:12px;border:1px solid #dfe5ec;background:#fff}
+.banner .lbl{font-size:12px;color:#6b7c8f;margin-bottom:2px}
+.banner .big{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.banner .st{font-size:13px;font-weight:700;margin-top:2px}
+.banner.g{background:#f2faf5;border-color:#bfe3cf}
+.banner.g .big,.banner.g .st{color:#0d7a4a}
+.banner.r{background:#fdf3f2;border-color:#f3c9c4}
+.banner.r .big,.banner.r .st{color:#b42318}
+.banner.n{background:#f5f7fa;border-color:#dfe5ec}
+.banner.n .big,.banner.n .st{color:#33475b}
+.alert{background:#fdf3f2;border:1px solid #f3c9c4;color:#b42318;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px;font-weight:600}
+/* ---------- stats grid ---------- */
+.grid8{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#fff;border:1px solid #dfe5ec;border-radius:11px;padding:11px 12px}
+.stat-l{font-size:11px;color:#6b7c8f;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-v{font-size:15px;font-weight:700;color:#0f2742}
+.stat-v.sm{font-size:13px}
+/* ---------- lists ---------- */
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eef1f5}
+.lrow:last-child{border-bottom:0}
+.lrow .main{min-width:0}
+.lrow .t{font-size:13px;font-weight:600;color:#16222e;overflow:hidden;text-overflow:ellipsis}
+.lrow .s{font-size:11px;color:#6b7c8f}
+.lrow .end{text-align:left;flex:0 0 auto}
+.lrow .v{font-size:13px;font-weight:700}
+.acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+/* ---------- buttons ---------- */
+.btn{display:inline-block;border:1px solid #cdd7e2;background:#fff;color:#22384d;border-radius:9px;padding:9px 13px;font-size:13px;font-weight:600;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:#0f2742;border-color:#0f2742;color:#fff}
+.btn.accent{background:#1c4b7a;border-color:#1c4b7a;color:#fff}
+.btn.danger{background:#fff;border-color:#e7b4ae;color:#b42318}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn.block{display:block;width:100%;text-align:center}
+.btn[disabled]{opacity:.5}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+/* ---------- forms ---------- */
+.field{margin-bottom:11px}
+.field label{display:block;font-size:12px;font-weight:600;color:#41556b;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #cdd7e2;border-radius:9px;padding:10px 11px;font-size:14px;font-family:inherit;background:#fff;color:#16222e}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#1c4b7a;box-shadow:0 0 0 3px rgba(28,75,122,.12)}
+.field .hint{font-size:11px;color:#8496a8;margin-top:4px}
+.field.err input{border-color:#b42318}
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(15,39,66,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal{background:#fff;width:100%;max-width:520px;border-radius:14px 14px 0 0;max-height:92vh;overflow:auto;padding:16px 16px 20px}
+.modal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.modal-h h3{font-size:15px;color:#0f2742}
+.x{background:#f0f3f7;border:0;width:30px;height:30px;border-radius:8px;font-size:16px;color:#41556b;cursor:pointer;line-height:1}
+.modal-f{display:flex;gap:8px;margin-top:6px}
+.modal-f .btn{flex:1;text-align:center}
+/* ---------- chart ---------- */
+.chart{width:100%;height:120px;display:block}
+.chart .axis{stroke:#e3e9f0;stroke-width:1}
+.chart .line{fill:none;stroke:#1c4b7a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .area{fill:#e8effa}
+.chart .bar{fill:#1c4b7a}
+.chart .bar.neg{fill:#c0504a}
+.chart-lbl{font-size:10px;fill:#8496a8}
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:calc(100% - 32px);max-width:460px}
+.toast{background:#16222e;color:#fff;border-radius:10px;padding:10px 14px;font-size:13px;box-shadow:0 8px 24px rgba(15,39,66,.25);width:100%;text-align:center}
+.toast.ok{background:#0d7a4a}
+.toast.bad{background:#b42318}
+/* ---------- document ---------- */
+.doc{background:#fff;border:1px solid #dfe5ec;border-radius:12px;padding:22px 20px;max-width:760px;margin:0 auto}
+.doc-head{border-bottom:2px solid #0f2742;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.doc-co{font-size:16px;font-weight:700;color:#0f2742}
+.doc-meta{font-size:11px;color:#6b7c8f;line-height:1.8}
+.doc h2{font-size:17px;color:#0f2742;text-align:center;margin:6px 0 16px}
+.doc p{font-size:13px;margin:0 0 10px;text-align:justify;line-height:1.9}
+.doc .cl{margin:0 0 10px;padding-inline-start:18px}
+.doc .cl li{font-size:13px;line-height:1.9;margin-bottom:6px}
+.doc table{width:100%;border-collapse:collapse;margin:10px 0 14px}
+.doc th,.doc td{border:1px solid #dfe5ec;padding:7px 8px;font-size:12px;text-align:right}
+.doc th{background:#f5f7fa;font-weight:700;color:#41556b}
+.sig{display:flex;gap:24px;margin-top:28px}
+.sig div{flex:1;border-top:1px solid #8fa2b5;padding-top:6px;font-size:12px;color:#41556b}
+.doc-date{text-align:left;font-size:12px;color:#6b7c8f;margin-bottom:10px}
+.doc-actions{display:flex;gap:8px;margin-bottom:12px}
+/* ---------- collapsible ---------- */
+details.sim{background:#fff;border:1px solid #dfe5ec;border-radius:12px;padding:0;margin-bottom:12px}
+details.sim>summary{padding:12px 14px;font-size:13px;font-weight:700;color:#41556b;cursor:pointer;list-style:none}
+details.sim>summary::-webkit-details-marker{display:none}
+details.sim>summary:before{content:"▸";display:inline-block;margin-inline-end:8px;color:#8496a8}
+details.sim[open]>summary:before{content:"▾"}
+details.sim .body{padding:0 14px 14px;border-top:1px solid #eef1f5}
+/* ---------- start screen ---------- */
+.start{max-width:440px;margin:0 auto;padding:26px 14px 40px}
+.start-card{background:#fff;border:1px solid #dfe5ec;border-radius:16px;padding:22px 18px}
+.start h1{font-size:22px;color:#0f2742;text-align:center}
+.start .sub{text-align:center;color:#6b7c8f;font-size:12px;margin:6px 0 20px}
+/* ---------- print ---------- */
+@media print{
+  body{background:#fff}
+  .topbar,.tabs,.doc-actions,#toast,.overlay,.wrap>.card,.wrap>.banner,.wrap>.grid8,.wrap>.alert,.noprint{display:none!important}
+  .wrap{padding:0;max-width:none}
+  .doc{border:0;border-radius:0;padding:0;max-width:none}
+}
+@media (min-width:700px){
+  .grid8{grid-template-columns:repeat(4,1fr)}
+  .wrap{padding:18px 18px 50px}
+  .modal{border-radius:14px;margin:auto}
+  .overlay{align-items:center;padding:20px}
+  .banner .big{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast"></div>
+<script>
+/* ============================================================
+   شركتك — تطبيق إدارة شركة (نسخة محلية بالكامل)
+   التخزين: localStorage على الجهاز + نسخة احتياطية بكود نصي
+   ============================================================ */
+var KEY = 'shirkatak_v1';
+var S = null;
+var view = 'home';
+var openDocId = null;
+var simTimer = null;
+
+function $(id){ return document.getElementById(id); }
+function esc(v){
+  return String(v === null || v === undefined ? '' : v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function uid(p){ return p + Date.now().toString(36) + Math.floor(Math.random()*100000).toString(36); }
+function fmtNum(n){
+  var neg = n < 0;
+  n = Math.abs(Math.round(n));
+  var s = String(n), out = '', c = 0, i;
+  for (i = s.length - 1; i >= 0; i--){
+    out = s.charAt(i) + out; c++;
+    if (c % 3 === 0 && i > 0) out = ',' + out;
+  }
+  return (neg ? '-' : '') + out;
+}
+function fmt1(n){ return (Math.round(n*10)/10).toString(); }
+function money(n){ return '<span class="num">' + fmtNum(n) + '</span> ج.م'; }
+function moneyTxt(n){ return fmtNum(n) + ' ج.م'; }
+var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function dateShort(ts){ var d = new Date(ts); return d.getDate() + '/' + (d.getMonth()+1) + '/' + d.getFullYear(); }
+function dateAr(ts){
+  var d = new Date(ts);
+  return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+}
+function clockStr(ts){
+  var d = new Date(ts);
+  var h = d.getHours(), m = d.getMinutes();
+  return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+}
+function nowStr(){ return clockStr(Date.now()); }
+
+/* ---------- نموذج البيانات ---------- */
+function newState(name, owner, capital){
+  var now = Date.now();
+  var t = [
+    {id:'t1', name:'مدير تنفيذي',     dept:'الإدارة',  salary:25000, daily:1250},
+    {id:'t2', name:'محاسب',           dept:'المالية',  salary:9000,  daily:480},
+    {id:'t3', name:'مهندس برمجيات',   dept:'التقنية',  salary:14000, daily:720},
+    {id:'t4', name:'مصمم جرافيك',     dept:'التقنية',  salary:10000, daily:520},
+    {id:'t5', name:'مندوب مبيعات',    dept:'المبيعات', salary:8000,  daily:500},
+    {id:'t6', name:'سكرتارية',        dept:'الإدارة',  salary:6000,  daily:300}
+  ];
+  var e = [
+    {id:'e1', name:'أحمد السيد', titleId:'t3', extra:1500, hired:now},
+    {id:'e2', name:'منى حسن',    titleId:'t2', extra:0,    hired:now},
+    {id:'e3', name:'كريم عادل',  titleId:'t5', extra:-500, hired:now}
+  ];
+  var a = [
+    {id:'a1', name:'لابتوب (3 أجهزة)', price:60000, life:36, age:0},
+    {id:'a2', name:'أثاث مكتبي',       price:25000, life:60, age:0},
+    {id:'a3', name:'طابعة وراوتر',     price:9000,  life:24, age:0}
+  ];
+  var regNo = '';
+  for (var i = 0; i < 6; i++) regNo += Math.floor(Math.random()*10);
+  return {
+    name: name, owner: owner, regNo: regNo, activity: 'خدمات البرمجيات والتقنية',
+    created: now, lastTs: now, day: 1, month: 1, monthDay: 0,
+    cash: capital, capital: capital, totalShares: 10000,
+    rent: 8000, utils: 1500, taxRate: 22.5, market: 1,
+    mRev: 0, mOther: 0, lastRev: 0,
+    series: [capital],
+    titles: t, employees: e, assets: a,
+    holders: [{id:'h1', name: owner, shares: 10000, got: 0, founder: true}],
+    reports: [], log: [{d:'يوم 1', t:'تم تأسيس الشركة برأس مال ' + moneyTxt(capital), k:'g', ts: now}],
+    contracts: [], listed: false, v: 1
+  };
+}
+
+/* ---------- أدوات ---------- */
+function titleById(id){
+  for (var i = 0; i < S.titles.length; i++) if (S.titles[i].id === id) return S.titles[i];
+  return null;
+}
+function empSalary(e){
+  var t = titleById(e.titleId);
+  var base = t ? t.salary : 0;
+  var v = base + (e.extra || 0);
+  return v < 0 ? 0 : v;
+}
+function salariesTotal(){
+  var sum = 0;
+  for (var i = 0; i < S.employees.length; i++) sum += empSalary(S.employees[i]);
+  return sum;
+}
+function dailyRevenueBase(){
+  var sum = 0;
+  for (var i = 0; i < S.employees.length; i++){
+    var t = titleById(S.employees[i].titleId);
+    if (t) sum += (t.daily || 0);
+  }
+  return sum;
+}
+function assetBook(a){
+  if (!a.life) return 0;
+  var v = a.price - (a.price / a.life) * a.age;
+  return v < 0 ? 0 : Math.round(v);
+}
+function totalBook(){
+  var s = 0;
+  for (var i = 0; i < S.assets.length; i++) s += assetBook(S.assets[i]);
+  return s;
+}
+function totalAssets(){ return S.cash + totalBook(); }
+function depreciationMonthly(){
+  var s = 0;
+  for (var i = 0; i < S.assets.length; i++){
+    var a = S.assets[i];
+    if (a.age < a.life) s += a.price / a.life;
+  }
+  return s;
+}
+function fixedMonthly(){ return salariesTotal() + S.rent + S.utils + depreciationMonthly(); }
+function instantProfit(){ return S.mRev - S.mOther - (fixedMonthly() * S.monthDay / 30); }
+function equity(){ return S.cash + totalBook(); }
+function avgNet3(){
+  var r = S.reports, n = 0, sum = 0;
+  for (var i = r.length - 1; i >= 0 && n < 3; i--){ sum += r[i].net; n++; }
+  return n ? sum / n : 0;
+}
+function sharePrice(){
+  var a = avgNet3(); if (a < 0) a = 0;
+  var v = (equity() + 12 * a) / (S.totalShares || 1);
+  return v < 0 ? 0 : v;
+}
+function companyValue(){ return sharePrice() * S.totalShares; }
+function totalTaxPaid(){
+  var s = 0;
+  for (var i = 0; i < S.reports.length; i++) s += S.reports[i].tax;
+  return s;
+}
+function cumulativeNet(){
+  var s = 0;
+  for (var i = 0; i < S.reports.length; i++) s += S.reports[i].net;
+  return s;
+}
+function dayLabel(){ return 'يوم ' + S.day; }
+
+function addLog(kind, text){
+  S.log.unshift({d: dayLabel(), t: text, k: kind, ts: Date.now()});
+  if (S.log.length > 60) S.log.pop();
+}
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+function load(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) return null;
+    var st = JSON.parse(raw);
+    if (!st || !st.name) return null;
+    if (!st.holders || !st.holders.length) st.holders = [{id:'h1', name: st.owner, shares: st.totalShares, got: 0, founder: true}];
+    if (!st.contracts) st.contracts = [];
+    if (typeof st.listed !== 'boolean') st.listed = false;
+    if (!st.activity) st.activity = 'خدمات البرمجيات والتقنية';
+    return st;
+  } catch (e) { return null; }
+}
+
+/* ---------- المحاكاة ---------- */
+function rnd(a, b){ return a + Math.random() * (b - a); }
+
+var POS_EVENTS = [
+  {t:'عميل جديد انضم للشركة', base:3000, per:1200, client:true},
+  {t:'تم تسليم مشروع قبل الموعد المحدد', base:2000, per:800},
+  {t:'ارتفاع في الطلب على الخدمات', base:1500, per:1000}
+];
+var NEG_EVENTS = [
+  {t:'عطل في أحد الأجهزة', base:1200, per:150},
+  {t:'غرامة تأخير على أحد المشاريع', base:1500, per:300},
+  {t:'تأخر عميل في السداد', base:2500, per:400}
+];
+
+function tickDay(){
+  S.day++;
+  S.monthDay++;
+
+  var mk = S.market + rnd(-0.03, 0.03);
+  if (mk < 0.8) mk = 0.8;
+  if (mk > 1.2) mk = 1.2;
+  S.market = Math.round(mk * 100) / 100;
+
+  var base = dailyRevenueBase();
+  var rev = Math.round(base * S.market * rnd(0.9, 1.1));
+  S.cash += rev;
+  S.mRev += rev;
+  S.lastRev = rev;
+
+  if (Math.random() < 0.05){
+    var n = S.employees.length; if (n < 1) n = 1;
+    var pos = Math.random() < 0.5;
+    var list = pos ? POS_EVENTS : NEG_EVENTS;
+    var ev = list[Math.floor(Math.random() * list.length)];
+    var amt = Math.round((ev.base + n * ev.per) * rnd(0.8, 1.2));
+    if (pos){
+      S.cash += amt; S.mRev += amt;
+      addLog('g', ev.t + ' — أثر إيجابي ' + moneyTxt(amt));
+      if (ev.client){
+        S.contracts.unshift({
+          id: uid('c'), client: 'عميل جديد #' + (S.contracts.length + 1),
+          value: amt, months: 3, ts: Date.now(), auto: true
+        });
+        if (S.contracts.length > 40) S.contracts.pop();
+      }
+    } else {
+      S.cash -= amt; S.mOther += amt;
+      addLog('b', ev.t + ' — أثر سلبي ' + moneyTxt(amt));
+    }
+  }
+
+  if (S.monthDay >= 30) closeMonth();
+
+  S.series.push(Math.round(S.cash));
+  while (S.series.length > 90) S.series.shift();
+}
+
+function closeMonth(){
+  var sal = salariesTotal();
+  var rent = S.rent, utils = S.utils;
+  var dep = depreciationMonthly();
+  var fixed = sal + rent + utils + dep;
+  var pre = S.mRev - fixed - S.mOther;
+  var tax = pre > 0 ? pre * S.taxRate / 100 : 0;
+  var net = pre - tax;
+
+  for (var i = 0; i < S.assets.length; i++){
+    if (S.assets[i].age < S.assets[i].life) S.assets[i].age++;
+  }
+
+  S.cash -= (sal + rent + utils + tax);
+
+  var rep = {
+    m: 'الشهر ' + S.month, mn: S.month, emp: S.employees.length,
+    rev: Math.round(S.mRev), sal: Math.round(sal), rent: Math.round(rent),
+    utils: Math.round(utils), dep: Math.round(dep), other: Math.round(S.mOther),
+    tax: Math.round(tax), net: Math.round(net), cash: Math.round(S.cash)
+  };
+  S.reports.push(rep);
+  while (S.reports.length > 36) S.reports.shift();
+
+  addLog(net >= 0 ? 'g' : 'b',
+    'تم إغلاق ' + rep.m + ' — صافي ' + moneyTxt(net) + ' — رصيد ' + moneyTxt(S.cash));
+  if (S.cash < 0){
+    addLog('b', 'تنبيه: الرصيد أصبح سالبًا (' + moneyTxt(S.cash) + ') — راجع المصروفات');
+  }
+
+  S.mRev = 0; S.mOther = 0; S.monthDay = 0; S.month++;
+}
+
+/* تسوية الغياب: تُحسب الأيام المنقضية عند الفتح والرجوع */
+function settle(){
+  if (!S) return 0;
+  var now = Date.now();
+  var diff = now - (S.lastTs || now);
+  if (diff < 0) diff = 0;
+  var days = Math.floor(diff / 86400000);
+  if (days <= 0) return 0;
+  var capped = days > 365;
+  if (capped) days = 365;
+  for (var i = 0; i < days; i++) tickDay();
+  if (capped) S.lastTs = now; else S.lastTs = (S.lastTs || now) + days * 86400000;
+  save();
+  return days;
+}
+
+/* ---------- واجهة: أدوات عامة ---------- */
+function toast(msg, kind){
+  var root = $('toast');
+  var d = document.createElement('div');
+  d.className = 'toast' + (kind ? ' ' + kind : '');
+  d.innerHTML = msg;
+  root.appendChild(d);
+  setTimeout(function(){ if (d.parentNode) d.parentNode.removeChild(d); }, 3600);
+}
+
+var modalOnOk = null;
+function closeModal(){ $('modal-root').innerHTML = ''; modalOnOk = null; }
+function showModal(title, body, footer){
+  $('modal-root').innerHTML =
+    '<div class="overlay" data-act="modal-bg"><div class="modal">' +
+      '<div class="modal-h"><h3>' + esc(title) + '</h3><button class="x" data-act="modal-close">×</button></div>' +
+      '<div class="modal-b">' + body + '</div>' +
+      '<div class="modal-f">' + (footer || '<button class="btn" data-act="modal-close">إغلاق</button>') + '</div>' +
+    '</div></div>';
+}
+function fieldHtml(f){
+  var id = 'f_' + f.k;
+  var h = '<div class="field" id="w_' + f.k + '"><label for="' + id + '">' + esc(f.label) + '</label>';
+  if (f.type === 'select'){
+    h += '<select id="' + id + '">';
+    for (var i = 0; i < f.options.length; i++){
+      var o = f.options[i];
+      h += '<option value="' + esc(o.v) + '"' + (String(o.v) === String(f.value) ? ' selected' : '') + '>' + esc(o.t) + '</option>';
+    }
+    h += '</select>';
+  } else if (f.type === 'textarea'){
+    h += '<textarea id="' + id + '" rows="' + (f.rows || 6) + '" placeholder="' + esc(f.ph || '') + '">' + esc(f.value || '') + '</textarea>';
+  } else {
+    h += '<input id="' + id + '" type="' + (f.type || 'text') + '" value="' + esc(f.value === undefined ? '' : f.value) + '"' +
+         (f.min !== undefined ? ' min="' + f.min + '"' : '') +
+         (f.max !== undefined ? ' max="' + f.max + '"' : '') +
+         (f.step ? ' step="' + f.step + '"' : '') +
+         ' inputmode="' + (f.type === 'number' ? 'decimal' : 'text') + '">';
+  }
+  if (f.hint) h += '<div class="hint">' + esc(f.hint) + '</div>';
+  h += '</div>';
+  return h;
+}
+function formModal(opts){
+  modalFields = opts.fields;
+  var body = '';
+  for (var i = 0; i < opts.fields.length; i++) body += fieldHtml(opts.fields[i]);
+  if (opts.note) body += '<div class="muted tiny" style="margin-bottom:6px">' + esc(opts.note) + '</div>';
+  modalOnOk = opts.onOk;
+  showModal(opts.title, body,
+    '<button class="btn" data-act="modal-close">إلغاء</button>' +
+    '<button class="btn primary" data-act="modal-submit">' + esc(opts.submit || 'حفظ') + '</button>');
+}
+function readForm(fields){
+  var v = {};
+  for (var i = 0; i < fields.length; i++){
+    var f = fields[i], el = $('f_' + f.k);
+    if (!el) continue;
+    v[f.k] = f.type === 'number' ? (el.value === '' ? NaN : parseFloat(el.value)) : el.value;
+  }
+  return v;
+}
+var modalFields = [];
+function modalSubmit(){
+  var v = readForm(modalFields);
+  if (!modalOnOk) return;
+  var err = modalOnOk(v);
+  if (err){ toast(esc(err), 'bad'); return; }
+  closeModal();
+}
+function confirmBox(title, msg, okLabel, onOk){
+  modalOnOk = null;
+  showModal(title, '<p style="margin:0;font-size:13px;line-height:1.8">' + msg + '</p>',
+    '<button class="btn" data-act="modal-close">إلغاء</button>' +
+    '<button class="btn danger" id="confirm-yes">' + esc(okLabel || 'تأكيد') + '</button>');
+  $('confirm-yes').onclick = function(){ closeModal(); onOk(); };
+}
+
+/* ---------- الرسوم ---------- */
+function lineChart(vals, id){
+  if (!vals || vals.length < 2) return '<div class="muted tiny" style="padding:14px 0">لا توجد بيانات كافية بعد</div>';
+  var w = 600, h = 120, pad = 8, i;
+  var min = vals[0], max = vals[0];
+  for (i = 1; i < vals.length; i++){ if (vals[i] < min) min = vals[i]; if (vals[i] > max) max = vals[i]; }
+  var range = max - min;
+  if (range <= 0) range = Math.abs(max) * 0.1 || 1;
+  var lo = min - range * 0.18, hi = max + range * 0.18;
+  var n = vals.length, pts = [];
+  for (i = 0; i < n; i++){
+    var x = pad + (w - 2 * pad) * i / (n - 1);
+    var y = h - pad - (h - 2 * pad) * (vals[i] - lo) / (hi - lo);
+    pts.push([x, y]);
+  }
+  var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+  for (i = 1; i < n; i++) d += ' L' + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1);
+  var area = d + ' L' + pts[n-1][0].toFixed(1) + ' ' + (h - pad) + ' L' + pts[0][0].toFixed(1) + ' ' + (h - pad) + ' Z';
+  var zeroY = null;
+  if (lo < 0 && hi > 0) zeroY = h - pad - (h - 2 * pad) * (0 - lo) / (hi - lo);
+  var svg = '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">';
+  svg += '<path class="area" d="' + area + '"/>';
+  if (zeroY !== null) svg += '<line class="axis" x1="0" y1="' + zeroY.toFixed(1) + '" x2="' + w + '" y2="' + zeroY.toFixed(1) + '"/>';
+  svg += '<path class="line" d="' + d + '"/>';
+  svg += '</svg>';
+  return svg;
+}
+function barChart(rep){
+  if (!rep || !rep.length) return '<div class="muted tiny" style="padding:14px 0">لا توجد شهور مقفولة بعد</div>';
+  var w = 600, h = 130, pad = 10, i;
+  var vals = [], max = 0;
+  for (i = 0; i < rep.length; i++){ vals.push(rep[i].net); if (Math.abs(rep[i].net) > max) max = Math.abs(rep[i].net); }
+  if (max === 0) max = 1;
+  var n = vals.length;
+  var bw = Math.max(4, Math.min(26, (w - 2 * pad) / n - 10));
+  var baseY = h / 2 + 6;
+  var svg = '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">';
+  svg += '<line class="axis" x1="0" y1="' + baseY + '" x2="' + w + '" y2="' + baseY + '"/>';
+  for (i = 0; i < n; i++){
+    var cx = pad + (w - 2 * pad) * (i + 0.5) / n;
+    var bh = (h / 2 - 22) * Math.abs(vals[i]) / max;
+    var y = vals[i] >= 0 ? baseY - bh : baseY;
+    svg += '<rect class="bar' + (vals[i] < 0 ? ' neg' : '') + '" x="' + (cx - bw/2).toFixed(1) + '" y="' + y.toFixed(1) +
+           '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, bh).toFixed(1) + '" rx="2"/>';
+    if (n <= 14) svg += '<text class="chart-lbl" x="' + cx.toFixed(1) + '" y="' + (h - 2) + '" text-anchor="middle">' + esc(rep[i].mn) + '</text>';
+  }
+  svg += '</svg>';
+  return svg;
+}
+
+/* ---------- الهيكل ---------- */
+var TABS = [
+  {id:'home',    t:'الرئيسية'},
+  {id:'emp',     t:'الموظفين'},
+  {id:'titles',  t:'المسميات'},
+  {id:'assets',  t:'الأصول'},
+  {id:'own',     t:'الملكية'},
+  {id:'reports', t:'التقارير'},
+  {id:'docs',    t:'المستندات'}
+];
+
+function shell(content){
+  var tabs = '';
+  for (var i = 0; i < TABS.length; i++){
+    tabs += '<button class="tab' + (view === TABS[i].id ? ' on' : '') + '" data-act="tab" data-v="' + TABS[i].id + '">' + TABS[i].t + '</button>';
+  }
+  return '<div class="topbar">' +
+      '<div class="brand"><div class="logo">ش</div><div class="brand-t">' +
+        '<div class="brand-name">' + esc(S.name) + '</div>' +
+        '<div class="brand-sub">سجل تجاري ' + esc(S.regNo) + ' · ' + esc(dateShort(S.created)) + '</div>' +
+      '</div></div>' +
+      '<button class="gear" data-act="tab" data-v="settings">الإعدادات</button>' +
+    '</div>' +
+    '<div class="tabs"><div class="tabs-in">' + tabs + '</div></div>' +
+    '<div class="wrap">' + content + '</div>';
+}
+
+function render(){
+  if (!S){ renderStart(); return; }
+  var c = '';
+  if (view === 'home') c = viewHome();
+  else if (view === 'emp') c = viewEmp();
+  else if (view === 'titles') c = viewTitles();
+  else if (view === 'assets') c = viewAssets();
+  else if (view === 'own') c = viewOwn();
+  else if (view === 'reports') c = viewReports();
+  else if (view === 'docs') c = viewDocs();
+  else if (view === 'doc') c = viewDoc();
+  else if (view === 'settings') c = viewSettings();
+  else c = viewHome();
+  if (view === 'doc'){ $('app').innerHTML = c; return; }
+  $('app').innerHTML = shell(c);
+}
+
+/* ---------- شاشة البداية ---------- */
+function renderStart(){
+  $('app').innerHTML =
+  '<div class="start"><div class="start-card">' +
+    '<h1>شركتك</h1>' +
+    '<div class="sub">نظام إدارة الشركة — الموظفون والأصول والإيرادات والتقارير في مكان واحد</div>' +
+    '<div class="field"><label for="s_name">اسم الشركة</label><input id="s_name" type="text" placeholder="مثال: شركة النيل للتقنية"></div>' +
+    '<div class="field"><label for="s_owner">اسم المؤسس</label><input id="s_owner" type="text" placeholder="اسمك كما سيظهر في المستندات"></div>' +
+    '<div class="field"><label for="s_cap">رأس المال (ج.م)</label><input id="s_cap" type="number" value="150000" min="1" step="1000"><div class="hint">يُضاف بالكامل إلى رصيد الشركة عند التأسيس.</div></div>' +
+    '<button class="btn primary block" data-act="create">تأسيس الشركة</button>' +
+    '<div class="muted tiny" style="margin-top:12px;text-align:center">البيانات تُحفظ على هذا الجهاز فقط، ويمكن تصدير نسخة احتياطية من الإعدادات.</div>' +
+  '</div></div>';
+}
+
+/* ---------- الرئيسية ---------- */
+function viewHome(){
+  var ip = instantProfit();
+  var cls = 'n', st = '';
+  if (S.mRev === 0 && S.mOther === 0 && S.monthDay === 0){
+    cls = 'n'; st = 'بداية الشهر — لم تُسجل حركة بعد';
+  } else if (ip > 0){
+    cls = 'g'; st = 'الشركة تحقق ربحًا خلال الشهر الحالي';
+  } else if (ip < 0){
+    cls = 'r'; st = 'الشركة تسجل خسارة خلال الشهر الحالي';
+  } else {
+    cls = 'n'; st = 'الحركة متعادلة حتى الآن';
+  }
+  var lastRep = S.reports.length ? S.reports[S.reports.length - 1] : null;
+  var h = '';
+  if (S.cash < 0){
+    h += '<div class="alert">تنبيه: رصيد الشركة سالب (' + money(S.cash) + '). راجع المصروفات الثابتة والإيرادات قبل إغلاق الشهر.</div>';
+  }
+  h += '<div class="banner ' + cls + '">' +
+        '<div class="lbl">الربح اللحظي للشهر الحالي</div>' +
+        '<div class="big">' + money(ip) + '</div>' +
+        '<div class="st">' + st + '</div>';
+  if (S.monthDay <= 1 && lastRep){
+    h += '<div class="sep"></div><div class="row"><span class="muted">صافي ' + esc(lastRep.m) + '</span><span class="v" style="font-weight:700">' + money(lastRep.net) + '</span></div>';
+  }
+  h += '</div>';
+
+  h += '<div class="grid8">' +
+    stat('رصيد الشركة', money(S.cash)) +
+    stat('إيراد آخر يوم', money(S.lastRev)) +
+    stat('عدد الموظفين', '<span class="num">' + S.employees.length + '</span>') +
+    stat('إجمالي الأصول', money(totalAssets())) +
+    stat('سعر السهم التقديري', money(sharePrice())) +
+    stat('إجمالي الأسهم', '<span class="num">' + fmtNum(S.totalShares) + '</span>') +
+    stat('رواتب الشهر', money(salariesTotal())) +
+    stat('إيجار + مرافق', money(S.rent + S.utils)) +
+  '</div>';
+
+  h += '<div class="card">' +
+    '<div class="card-h"><h3>الوضع الزمني</h3><span class="pill b">الشهر ' + S.month + '</span></div>' +
+    '<div class="row"><span class="muted">يوم العمل</span><span class="v"><span class="num">' + fmtNum(S.day) + '</span></span></div>' +
+    '<div class="row"><span class="muted">اليوم داخل الشهر</span><span class="v"><span class="num">' + (S.monthDay + 1) + '</span> من 30</span></div>' +
+    '<div class="row"><span class="muted">آخر تسوية</span><span class="v">' + esc(dateShort(S.lastTs)) + ' — <span class="num">' + clockStr(S.lastTs) + '</span></span></div>' +
+    '<div class="row"><span class="muted">مؤشر السوق</span><span class="v"><span class="num">' + S.market.toFixed(2) + '</span></span></div>' +
+  '</div>';
+
+  h += '<div class="card">' +
+    '<div class="card-h"><h3>حركة الرصيد</h3><span class="muted tiny">آخر ' + S.series.length + ' يوم</span></div>' +
+    lineChart(S.series) +
+  '</div>';
+
+  h += '<div class="card">' +
+    '<div class="card-h"><h3>آخر الأحداث</h3><span class="muted tiny">آخر 10</span></div>';
+  if (!S.log.length){
+    h += '<div class="muted tiny">لا توجد أحداث بعد.</div>';
+  } else {
+    for (var i = 0; i < S.log.length && i < 10; i++){
+      var g = S.log[i];
+      h += '<div class="lrow"><div class="main"><div class="t" style="font-weight:500;white-space:normal">' + esc(g.t) + '</div>' +
+           '<div class="s">' + esc(g.d) + ' · <span class="num">' + esc(clockStr(g.ts)) + '</span></div></div>' +
+           '<div class="end"><span class="pill ' + (g.k === 'g' ? 'g' : g.k === 'b' ? 'r' : 'b') + '">' +
+           (g.k === 'g' ? 'إيجابي' : g.k === 'b' ? 'سلبي' : 'عام') + '</span></div></div>';
+    }
+  }
+  h += '</div>';
+
+  h += '<details class="sim"><summary>وضع المحاكاة — أدوات تقديم الوقت</summary><div class="body">' +
+    '<p class="muted tiny" style="margin:10px 0">أدوات لتجربة دورة العمل: تُقدّم تاريخ الشركة يومًا أو أسبوعًا أو شهرًا، وتُحدّث الإيرادات والمصروفات والتقارير كما لو مرّ الوقت فعليًا.</p>' +
+    '<div class="btnrow">' +
+      '<button class="btn sm" data-act="skip" data-n="1">+ يوم</button>' +
+      '<button class="btn sm" data-act="skip" data-n="7">+ أسبوع</button>' +
+      '<button class="btn sm" data-act="skip" data-n="30">+ شهر</button>' +
+    '</div>' +
+    '<div class="sep"></div>' +
+    '<div class="row"><span class="muted tiny">تسريع تلقائي (يوم كل 2.5 ثانية)</span>' +
+      '<button class="btn sm ' + (simTimer ? 'danger' : '') + '" data-act="simtoggle">' + (simTimer ? 'إيقاف' : 'تشغيل') + '</button></div>' +
+  '</div></details>';
+  return h;
+}
+function stat(label, valHtml){
+  return '<div class="stat"><div class="stat-l">' + esc(label) + '</div><div class="stat-v">' + valHtml + '</div></div>';
+}
+
+/* ---------- الموظفين ---------- */
+function viewEmp(){
+  var list = S.employees.slice(0);
+  list.sort(function(a, b){ return empSalary(b) - empSalary(a); });
+  var h = '<div class="card"><div class="card-h"><h3>كشف المرتبات</h3>' +
+    '<button class="btn accent sm" data-act="hire">تعيين موظف</button></div>' +
+    '<div class="row"><span class="muted">عدد الموظفين</span><span class="v"><span class="num">' + S.employees.length + '</span></span></div>' +
+    '<div class="row"><span class="muted">إجمالي الرواتب الشهرية</span><span class="v">' + money(salariesTotal()) + '</span></div>' +
+  '</div>';
+  h += '<div class="card"><div class="card-h"><h3>الموظفون</h3><span class="muted tiny">من الأعلى راتبًا</span></div>';
+  if (!list.length){
+    h += '<div class="muted tiny">لا يوجد موظفون. ابدأ بتعيين موظف من المسميات المتاحة.</div>';
+  }
+  for (var i = 0; i < list.length; i++){
+    var e = list[i], t = titleById(e.titleId);
+    var base = t ? t.salary : 0;
+    var extra = e.extra || 0;
+    var exTxt = extra === 0 ? 'لا توجد' : (extra > 0 ? 'علاوة ' + moneyTxt(extra) : 'خصم ' + moneyTxt(-extra));
+    h += '<div class="lrow" style="align-items:flex-start">' +
+      '<div class="main"><div class="t">' + esc(e.name) + '</div>' +
+        '<div class="s">' + esc(t ? t.name : 'بدون مسمى') + ' · الأساسي ' + moneyTxt(base) + ' · ' + esc(exTxt) + '</div>' +
+        '<div class="acts">' +
+          '<button class="btn sm" data-act="emp-edit" data-id="' + esc(e.id) + '">تعديل</button>' +
+          '<button class="btn sm" data-act="emp-bonus" data-id="' + esc(e.id) + '">مكافأة</button>' +
+          '<button class="btn sm danger" data-act="emp-fire" data-id="' + esc(e.id) + '">فصل</button>' +
+        '</div></div>' +
+      '<div class="end"><div class="v">' + money(empSalary(e)) + '</div><div class="s">شهريًا</div></div>' +
+    '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* ---------- المسميات ---------- */
+function viewTitles(){
+  var depts = [], map = {}, i;
+  for (i = 0; i < S.titles.length; i++){
+    var t = S.titles[i];
+    if (!map[t.dept]){ map[t.dept] = []; depts.push(t.dept); }
+    map[t.dept].push(t);
+  }
+  var h = '<div class="card"><div class="card-h"><h3>المسميات الوظيفية</h3>' +
+    '<button class="btn accent sm" data-act="title-add">إضافة مسمى</button></div>' +
+    '<div class="muted tiny">' + S.titles.length + ' مسمى في ' + depts.length + ' أقسام. الإيراد اليومي للمسمى يُحسب لكل موظف يشغله.</div></div>';
+  if (!S.titles.length){
+    h += '<div class="card"><div class="muted tiny">لا توجد مسميات. أضف مسمى قبل تعيين أي موظف.</div></div>';
+  }
+  for (i = 0; i < depts.length; i++){
+    var d = depts[i], arr = map[d];
+    h += '<div class="card"><div class="card-h"><h3>' + esc(d) + '</h3><span class="pill">' + arr.length + '</span></div>';
+    for (var j = 0; j < arr.length; j++){
+      var t2 = arr[j], cnt = 0;
+      for (var k = 0; k < S.employees.length; k++) if (S.employees[k].titleId === t2.id) cnt++;
+      h += '<div class="lrow" style="align-items:flex-start">' +
+        '<div class="main"><div class="t">' + esc(t2.name) + '</div>' +
+          '<div class="s">راتب ' + moneyTxt(t2.salary) + ' · إيراد يومي ' + moneyTxt(t2.daily) + ' · ' + cnt + ' موظف</div>' +
+          '<div class="acts">' +
+            '<button class="btn sm" data-act="title-edit" data-id="' + esc(t2.id) + '">تعديل</button>' +
+            '<button class="btn sm danger" data-act="title-del" data-id="' + esc(t2.id) + '">حذف</button>' +
+          '</div></div>' +
+        '<div class="end"><div class="v">' + money(t2.daily) + '</div><div class="s">يوميًا</div></div>' +
+      '</div>';
+    }
+    h += '</div>';
+  }
+  return h;
+}
+
+/* ---------- الأصول ---------- */
+function viewAssets(){
+  var book = totalBook();
+  var h = '<div class="card"><div class="card-h"><h3>الأصول</h3>' +
+      '<button class="btn accent sm" data-act="asset-buy">شراء أصل</button></div>' +
+    '<div class="row"><span class="muted">النقدية</span><span class="v">' + money(S.cash) + '</span></div>' +
+    '<div class="row"><span class="muted">الأصول الثابتة (القيمة الدفترية)</span><span class="v">' + money(book) + '</span></div>' +
+    '<div class="sep"></div>' +
+    '<div class="row"><span class="muted" style="font-weight:700;color:#16222e">إجمالي الأصول</span><span class="v" style="font-size:16px">' + money(totalAssets()) + '</span></div>' +
+  '</div>';
+
+  h += '<div class="card"><div class="card-h"><h3>الأعباء الشهرية</h3></div>' +
+    '<div class="row"><span class="muted">إيجار المقر</span><span class="v">' + money(S.rent) + '</span></div>' +
+    '<div class="row"><span class="muted">مرافق (كهرباء ومياه وإنترنت)</span><span class="v">' + money(S.utils) + '</span></div>' +
+    '<div class="row"><span class="muted">الإهلاك الشهري</span><span class="v">' + money(depreciationMonthly()) + '</span></div>' +
+    '<div class="row"><span class="muted">إجمالي الضرائب المدفوعة</span><span class="v">' + money(totalTaxPaid()) + '</span></div>' +
+  '</div>';
+
+  h += '<div class="card"><div class="card-h"><h3>سجل الأصول الثابتة</h3><span class="muted tiny">' + S.assets.length + ' أصل</span></div>';
+  if (!S.assets.length){
+    h += '<div class="muted tiny">لا توجد أصول مسجلة.</div>';
+  }
+  for (var i = 0; i < S.assets.length; i++){
+    var a = S.assets[i];
+    var done = a.age >= a.life;
+    h += '<div class="lrow" style="align-items:flex-start">' +
+      '<div class="main"><div class="t">' + esc(a.name) + '</div>' +
+        '<div class="s">سعر الشراء ' + moneyTxt(a.price) + ' · العمر ' + a.age + '/' + a.life + ' شهر' + (done ? ' · مُهلك بالكامل' : '') + '</div>' +
+        '<div class="acts"><button class="btn sm" data-act="asset-sell" data-id="' + esc(a.id) + '">بيع</button></div></div>' +
+      '<div class="end"><div class="v">' + money(assetBook(a)) + '</div><div class="s">القيمة الدفترية</div></div>' +
+    '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* ---------- الملكية ---------- */
+var HCOLORS = ['#1c4b7a','#2e7d5b','#8a5a2b','#6b4a8a','#a1543f','#3f6f8a','#7a7a2e'];
+function viewOwn(){
+  var price = sharePrice(), val = companyValue();
+  var total = S.totalShares || 1;
+  var h = '<div class="card">' +
+    '<div class="card-h"><h3>الملكية</h3><span class="pill ' + (S.listed ? 'g' : 'b') + '">' + (S.listed ? 'مطروحة في البورصة' : 'شركة خاصة') + '</span></div>' +
+    '<div class="row"><span class="muted">قيمة الشركة</span><span class="v" style="font-size:16px">' + money(val) + '</span></div>' +
+    '<div class="row"><span class="muted">سعر السهم التقديري</span><span class="v">' + money(price) + '</span></div>' +
+    '<div class="row"><span class="muted">إجمالي الأسهم</span><span class="v"><span class="num">' + fmtNum(total) + '</span> سهم</span></div>' +
+    (S.listed ? '<div class="row"><span class="muted">أسهم متداولة</span><span class="v"><span class="num">' + fmtNum(total) + '</span></span></div>' : '') +
+    '<div class="muted tiny" style="margin-top:8px">سعر السهم تقديري ويُحسب من حقوق الملكية ومتوسط أداء آخر 3 شهور، وليس سعرًا متداولًا في سوق.</div>' +
+  '</div>';
+
+  /* شريط النسب */
+  var bar = '<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;border:1px solid #dfe5ec;margin-bottom:10px">';
+  for (var i = 0; i < S.holders.length; i++){
+    var pct = total ? S.holders[i].shares / total * 100 : 0;
+    bar += '<div style="width:' + pct.toFixed(2) + '%;background:' + HCOLORS[i % HCOLORS.length] + '"></div>';
+  }
+  bar += '</div>';
+
+  h += '<div class="card"><div class="card-h"><h3>هيكل الملكية</h3>' +
+    '<button class="btn sm" data-act="div-pay">توزيع أرباح</button></div>' + bar;
+  for (i = 0; i < S.holders.length; i++){
+    var ho = S.holders[i];
+    var p2 = total ? ho.shares / total * 100 : 0;
+    h += '<div class="lrow">' +
+      '<div class="main"><div class="t">' + esc(ho.name) + (ho.founder ? ' <span class="pill">المؤسس</span>' : '') + '</div>' +
+        '<div class="s"><span class="num">' + fmtNum(ho.shares) + '</span> سهم · <span class="num">' + p2.toFixed(1) + '%</span>' +
+        ' · أرباح مستلمة ' + moneyTxt(ho.got) + '</div></div>' +
+      '<div class="end"><div class="v">' + money(ho.shares * price) + '</div><div class="s">قيمة الحصة</div></div>' +
+    '</div>';
+  }
+  h += '</div>';
+
+  h += '<details class="sim"><summary>خيارات متقدمة — تمويل مقابل حصة</summary><div class="body">' +
+    '<p class="muted tiny" style="margin:10px 0">إدخال مستثمر اختياري: يشتري أسهمًا بسعر السهم التقديري الحالي، فيدخل المبلغ إلى رصيد الشركة وترتفع الأسهم المصدرة، وتقل نسبة المؤسس.</p>' +
+    '<button class="btn sm" data-act="inv-add">إدخال مستثمر</button>' +
+  '</div></details>';
+
+  if (val >= 5000000){
+    h += '<div class="card"><div class="card-h"><h3>الطرح في البورصة</h3></div>';
+    if (!S.listed){
+      h += '<p class="muted tiny" style="margin:0 0 10px">قيمة الشركة تجاوزت 5 ملايين جنيه — يمكن بدء إجراءات الطرح ليصبح للسهم سعر متداول.</p>' +
+        '<button class="btn accent sm" data-act="ipo">بدء إجراءات الطرح</button>';
+    } else {
+      h += '<p class="muted tiny" style="margin:0">الشركة مطروحة، وعدد الأسهم المتداولة <span class="num">' + fmtNum(total) + '</span> سهم.</p>';
+    }
+    h += '</div>';
+  }
+  return h;
+}
+
+/* ---------- التقارير ---------- */
+function viewReports(){
+  var cum = cumulativeNet(), n = S.reports.length;
+  var h = '<div class="grid8" style="grid-template-columns:repeat(2,1fr)">' +
+    stat('الصافي التراكمي', money(cum)) +
+    stat('عدد الشهور المقفولة', '<span class="num">' + n + '</span>') +
+  '</div>';
+  h += '<div class="card"><div class="card-h"><h3>صافي الشهور</h3></div>' + barChart(S.reports) + '</div>';
+  if (!n){
+    h += '<div class="card"><div class="muted tiny">لم يُغلق أي شهر بعد. يُغلق الشهر تلقائيًا بعد 30 يومًا من العمل، أو من أدوات المحاكاة.</div></div>';
+  }
+  for (var i = S.reports.length - 1; i >= 0; i--){
+    var r = S.reports[i];
+    h += '<div class="card"><div class="card-h"><h3>' + esc(r.m) + '</h3>' +
+      '<span class="pill ' + (r.net >= 0 ? 'g' : 'r') + '">' + (r.net >= 0 ? 'ربح' : 'خسارة') + '</span></div>' +
+      '<div class="row"><span class="muted">الإيرادات</span><span class="v">' + money(r.rev) + '</span></div>' +
+      '<div class="row"><span class="muted">الرواتب</span><span class="v">' + money(r.sal) + '</span></div>' +
+      '<div class="row"><span class="muted">إيجار + مرافق</span><span class="v">' + money(r.rent + r.utils) + '</span></div>' +
+      '<div class="row"><span class="muted">الإهلاك</span><span class="v">' + money(r.dep) + '</span></div>' +
+      '<div class="row"><span class="muted">مصروفات أخرى</span><span class="v">' + money(r.other) + '</span></div>' +
+      '<div class="row"><span class="muted">الضرائب</span><span class="v">' + money(r.tax) + '</span></div>' +
+      '<div class="sep"></div>' +
+      '<div class="row"><span class="muted" style="font-weight:700;color:#16222e">صافي الشهر</span><span class="v" style="font-size:15px">' + money(r.net) + '</span></div>' +
+      '<div class="row"><span class="muted">رصيد نهاية الشهر</span><span class="v">' + money(r.cash) + '</span></div>' +
+      '<div class="row"><span class="muted tiny">عدد الموظفين</span><span class="muted tiny"><span class="num">' + r.emp + '</span></span></div>' +
+    '</div>';
+  }
+  return h;
+}
+
+/* ---------- المستندات ---------- */
+function docsAll(){
+  var d = [], i;
+  d.push({id:'found', g:'التأسيس', t:'عقد تأسيس الشركة', s:'رأس المال والأسهم والمؤسس'});
+  d.push({id:'reg', g:'التأسيس', t:'السجل التجاري', s:'رقم القيد والنشاط'});
+  d.push({id:'sh', g:'الملكية', t:'كشف المساهمين', s:'الأسماء والأنصبة'});
+  for (i = 0; i < S.employees.length; i++){
+    var e = S.employees[i], t = titleById(e.titleId);
+    d.push({id:'emp:' + e.id, g:'عقود العمل', t:'عقد عمل — ' + e.name, s: (t ? t.name : 'بدون مسمى') + ' · ' + moneyTxt(empSalary(e))});
+  }
+  for (i = 0; i < S.contracts.length; i++){
+    var c = S.contracts[i];
+    d.push({id:'cli:' + c.id, g:'عقود العملاء', t:'عقد عميل — ' + c.client, s: moneyTxt(c.value) + ' · ' + c.months + ' شهور'});
+  }
+  return d;
+}
+function viewDocs(){
+  var list = docsAll(), groups = [], map = {}, i;
+  for (i = 0; i < list.length; i++){
+    if (!map[list[i].g]){ map[list[i].g] = []; groups.push(list[i].g); }
+    map[list[i].g].push(list[i]);
+  }
+  var h = '<div class="card"><div class="card-h"><h3>مستندات الشركة</h3>' +
+    '<button class="btn accent sm" data-act="cli-add">عقد عميل جديد</button></div>' +
+    '<div class="muted tiny">مستندات رسمية تُولَّد من بيانات الشركة الحالية، وتُطبع أو تُحفظ PDF من صفحة المستند.</div></div>';
+  for (i = 0; i < groups.length; i++){
+    var g = groups[i], arr = map[g];
+    h += '<div class="card"><div class="card-h"><h3>' + esc(g) + '</h3><span class="pill">' + arr.length + '</span></div>';
+    for (var j = 0; j < arr.length; j++){
+      var it = arr[j];
+      h += '<div class="lrow"><div class="main"><div class="t">' + esc(it.t) + '</div>' +
+        '<div class="s">' + esc(it.s) + '</div></div>' +
+        '<div class="end"><button class="btn sm" data-act="doc-open" data-id="' + esc(it.id) + '">عرض</button></div></div>';
+    }
+    h += '</div>';
+  }
+  return h;
+}
+function viewDoc(){ return docHtml(openDocId); }
+function docShell(inner, id){
+  return '<div class="topbar"><div class="brand"><div class="logo">ش</div><div class="brand-t">' +
+      '<div class="brand-name">' + esc(S.name) + '</div><div class="brand-sub">المستندات الرسمية</div></div></div>' +
+      '<button class="gear" data-act="doc-back">رجوع</button></div>' +
+    '<div class="wrap"><div class="doc-actions">' +
+      '<button class="btn" data-act="doc-back">رجوع</button>' +
+      '<button class="btn primary" data-act="doc-print">طباعة / حفظ PDF</button>' +
+    '</div><div class="doc">' + inner + '</div></div>';
+}
+function docHead(title){
+  return '<div class="doc-head"><div><div class="doc-co">' + esc(S.name) + '</div>' +
+      '<div class="doc-meta">سجل تجاري رقم ' + esc(S.regNo) + '<br>تاريخ التأسيس: ' + esc(dateAr(S.created)) + '</div></div>' +
+      '<div class="doc-meta" style="text-align:left">' + esc(S.activity) + '<br>' + esc(dateAr(Date.now())) + '</div></div>' +
+    '<h2>' + esc(title) + '</h2>';
+}
+function docFoot(){
+  return '<div class="sig"><div>المؤسس / المدير التنفيذي<br>' + esc(S.owner) + '</div>' +
+    '<div>خاتم الشركة</div></div>' +
+    '<p class="tiny" style="color:#8496a8;margin-top:18px">مستند داخلي مُولَّد من بيانات الشركة داخل تطبيق «شركتك» بتاريخ ' + esc(dateAr(Date.now())) + '.</p>';
+}
+function docHtml(id){
+  if (id === 'found'){
+    var nominal = S.capital / 10000;
+    var body = docHead('عقد تأسيس شركة') +
+      '<p>أُبرم هذا العقد في ' + esc(dateAr(S.created)) + ' بين الموقّع أدناه بصفته مؤسسًا للشركة، وذلك وفقًا للبيانات التالية:</p>' +
+      '<ul class="cl">' +
+        '<li><b>اسم الشركة:</b> ' + esc(S.name) + '</li>' +
+        '<li><b>الشكل القانوني:</b> شركة ذات مسؤولية محدودة</li>' +
+        '<li><b>المؤسس:</b> ' + esc(S.owner) + '</li>' +
+        '<li><b>رقم السجل التجاري:</b> ' + esc(S.regNo) + '</li>' +
+        '<li><b>النشاط:</b> ' + esc(S.activity) + '</li>' +
+        '<li><b>رأس المال المصدر:</b> ' + moneyTxt(S.capital) + '</li>' +
+        '<li><b>عدد الأسهم:</b> <span class="num">' + fmtNum(S.totalShares) + '</span> سهمًا بقيمة اسمية ' + moneyTxt(nominal) + ' للسهم</li>' +
+        '<li><b>تاريخ التأسيس:</b> ' + esc(dateAr(S.created)) + '</li>' +
+      '</ul>' +
+      '<p><b>البند الأول:</b> يُلتزم المؤسس بتقديم رأس المال بالكامل، ويُخصَّص بالكامل لصالح الشركة عند التأسيس.</p>' +
+      '<p><b>البند الثاني:</b> تُدار الشركة من خلال مؤسسها، وله صلاحية التعيين والفصل وشراء الأصول وإصدار الأسهم وتوزيع الأرباح وفقًا لأحكام هذا النظام.</p>' +
+      '<p><b>البند الثالث:</b> تُوزَّع الأرباح على المساهمين بنسبة ما يملكه كل منهم من الأسهم في تاريخ التوزيع.</p>' +
+      '<p><b>البند الرابع:</b> تُقفل الحسابات شهريًا، ويُحتفظ بسجل مالي يوضح الإيرادات والمصروفات والضرائب وصافي الربح.</p>' +
+      docFoot();
+    return docShell(body, id);
+  }
+  if (id === 'reg'){
+    var body2 = docHead('شهادة السجل التجاري') +
+      '<table><tr><th style="width:38%">البيان</th><th>التفاصيل</th></tr>' +
+        '<tr><td>رقم السجل التجاري</td><td><span class="num">' + esc(S.regNo) + '</span></td></tr>' +
+        '<tr><td>الاسم التجاري</td><td>' + esc(S.name) + '</td></tr>' +
+        '<tr><td>الشكل القانوني</td><td>شركة ذات مسؤولية محدودة</td></tr>' +
+        '<tr><td>النشاط التجاري</td><td>' + esc(S.activity) + '</td></tr>' +
+        '<tr><td>المالك</td><td>' + esc(S.owner) + '</td></tr>' +
+        '<tr><td>تاريخ القيد</td><td>' + esc(dateAr(S.created)) + '</td></tr>' +
+        '<tr><td>رأس المال المدفوع</td><td>' + moneyTxt(S.capital) + '</td></tr>' +
+      '</table>' +
+      '<p>تشهد الجهة المختصة بأن الشركة المذكورة أعلاه مقيدة بسجلاتها وأن بيانات هذا المستند مستخرجة من سجل الشركة الإلكتروني.</p>' +
+      docFoot();
+    return docShell(body2, id);
+  }
+  if (id === 'sh'){
+    var total = S.totalShares || 1, rows = '', i;
+    for (i = 0; i < S.holders.length; i++){
+      var ho = S.holders[i];
+      rows += '<tr><td>' + esc(ho.name) + (ho.founder ? ' (المؤسس)' : '') + '</td>' +
+        '<td><span class="num">' + fmtNum(ho.shares) + '</span></td>' +
+        '<td><span class="num">' + (ho.shares / total * 100).toFixed(2) + '%</span></td></tr>';
+    }
+    var body3 = docHead('كشف المساهمين') +
+      '<table><tr><th>المساهم</th><th>عدد الأسهم</th><th>النسبة</th></tr>' + rows +
+      '<tr><th>الإجمالي</th><th><span class="num">' + fmtNum(total) + '</span></th><th><span class="num">100%</span></th></tr></table>' +
+      '<p>يعكس هذا الكشف هيكل ملكية الشركة في تاريخ إصداره، وقيمة الشركة التقديرية ' + moneyTxt(companyValue()) + '.</p>' +
+      docFoot();
+    return docShell(body3, id);
+  }
+  if (id.indexOf('emp:') === 0){
+    var eid = id.substring(4), e = null, k;
+    for (k = 0; k < S.employees.length; k++) if (S.employees[k].id === eid) e = S.employees[k];
+    if (!e) return docShell('<p>الموظف غير موجود.</p>', id);
+    var t = titleById(e.titleId);
+    var body4 = docHead('عقد عمل') +
+      '<p>أُبرم هذا العقد بين <b>' + esc(S.name) + '</b> (الشركة) و <b>' + esc(e.name) + '</b> (الموظف) في ' + esc(dateAr(e.hired)) + '، وفقًا للشروط التالية:</p>' +
+      '<ul class="cl">' +
+        '<li><b>المسمى الوظيفي:</b> ' + esc(t ? t.name : 'غير محدد') + (t ? ' — قسم ' + esc(t.dept) : '') + '</li>' +
+        '<li><b>الراتب الشهري الإجمالي:</b> ' + moneyTxt(empSalary(e)) + (e.extra ? ' (الأساسي ' + moneyTxt(t ? t.salary : 0) + ' ' + (e.extra > 0 ? 'زائد علاوة ' + moneyTxt(e.extra) : 'ناقص خصم ' + moneyTxt(-e.extra)) + ')' : '') + '</li>' +
+        '<li><b>تاريخ بداية العمل:</b> ' + esc(dateAr(e.hired)) + '</li>' +
+        '<li><b>مدة الإخطار عند إنهاء العقد:</b> ثلاثون (30) يومًا من أي من الطرفين</li>' +
+        '<li><b>مواعيد العمل:</b> وفق جدول الشركة المعتمد، بواقع خمسة أيام عمل أسبوعيًا</li>' +
+      '</ul>' +
+      '<p><b>البند الأول:</b> يلتزم الموظف بأداء مهام وظيفته بالكفاءة المطلوبة والمحافظة على أسرار الشركة وبيانات عملائها.</p>' +
+      '<p><b>البند الثاني:</b> يُصرف الراتب شهريًا، وتُحدَّث قيمته كتابيًا عند أي تعديل في المسمى أو العلاوة.</p>' +
+      '<p><b>البند الثالث:</b> ينتهي العقد بانتهاء مدة الإخطار أو بالاتفاق بين الطرفين أو وفق ما يقتضيه نظام العمل.</p>' +
+      '<div class="sig"><div>عن الشركة<br>' + esc(S.owner) + '</div><div>الموظف<br>' + esc(e.name) + '</div></div>' +
+      '<p class="tiny" style="color:#8496a8;margin-top:18px">مستند داخلي مُولَّد من بيانات الشركة داخل تطبيق «شركتك» بتاريخ ' + esc(dateAr(Date.now())) + '.</p>';
+    return docShell(body4, id);
+  }
+  if (id.indexOf('cli:') === 0){
+    var cid = id.substring(4), c = null, m;
+    for (m = 0; m < S.contracts.length; m++) if (S.contracts[m].id === cid) c = S.contracts[m];
+    if (!c) return docShell('<p>العقد غير موجود.</p>', id);
+    var body5 = docHead('عقد تقديم خدمات') +
+      '<p>أُبرم هذا العقد بين <b>' + esc(S.name) + '</b> (مقدّم الخدمة) و <b>' + esc(c.client) + '</b> (العميل) في ' + esc(dateAr(c.ts)) + ':</p>' +
+      '<ul class="cl">' +
+        '<li><b>قيمة العقد:</b> ' + moneyTxt(c.value) + '</li>' +
+        '<li><b>مدة العقد:</b> ' + c.months + ' شهور من تاريخ التوقيع</li>' +
+        '<li><b>نطاق العمل:</b> تقديم الخدمات التقنية والبرمجية المتفق عليها بين الطرفين</li>' +
+        '<li><b>الدفع:</b> على دفعات شهرية متساوية خلال مدة العقد</li>' +
+      '</ul>' +
+      '<p><b>البند الأول:</b> يلتزم مقدّم الخدمة بتسليم الأعمال في المواعيد المتفق عليها، ويلتزم العميل بالسداد في مواعيده.</p>' +
+      '<p><b>البند الثاني:</b> أي تعديل في نطاق العمل أو المدة يُوثَّق بملحق كتابي بين الطرفين.</p>' +
+      '<div class="sig"><div>عن الشركة<br>' + esc(S.owner) + '</div><div>عن العميل<br>' + esc(c.client) + '</div></div>' +
+      '<p class="tiny" style="color:#8496a8;margin-top:18px">مستند داخلي مُولَّد من بيانات الشركة داخل تطبيق «شركتك» بتاريخ ' + esc(dateAr(Date.now())) + '.</p>';
+    return docShell(body5, id);
+  }
+  return docShell('<p>المستند غير موجود.</p>', id);
+}
+
+/* ---------- الإعدادات ---------- */
+function viewSettings(){
+  var h = '<div class="card"><div class="card-h"><h3>بيانات الشركة</h3></div>' +
+    '<div class="field"><label for="st_name">اسم الشركة</label><input id="st_name" type="text" value="' + esc(S.name) + '"></div>' +
+    '<div class="field"><label for="st_activity">النشاط</label><input id="st_activity" type="text" value="' + esc(S.activity) + '"></div>' +
+    '<div class="field"><label for="st_rent">الإيجار الشهري (ج.م)</label><input id="st_rent" type="number" min="0" value="' + S.rent + '"></div>' +
+    '<div class="field"><label for="st_utils">المرافق الشهرية (ج.م)</label><input id="st_utils" type="number" min="0" value="' + S.utils + '"></div>' +
+    '<div class="field"><label for="st_tax">نسبة الضريبة (%)</label><input id="st_tax" type="number" min="0" max="100" step="0.5" value="' + S.taxRate + '"></div>' +
+    '<button class="btn primary block" data-act="settings-save">حفظ التعديلات</button>' +
+  '</div>';
+
+  h += '<div class="card"><div class="card-h"><h3>النسخ الاحتياطي</h3></div>' +
+    '<p class="muted tiny" style="margin:0 0 10px">بيانات الشركة محفوظة على هذا الجهاز. صدّر نسخة نصية للاحتفاظ بها أو لنقل الشركة إلى جهاز آخر.</p>' +
+    '<div class="btnrow"><button class="btn" data-act="backup-export">تصدير نسخة</button>' +
+    '<button class="btn" data-act="backup-import">استيراد نسخة</button></div>' +
+    '<div class="sep"></div><div class="muted tiny">التزامن السحابي بين الأجهزة غير متاح حاليًا — سيُضاف لاحقًا، والنسخة النصية هي الطريقة الحالية للنقل.</div>' +
+  '</div>';
+
+  h += '<div class="card"><div class="card-h"><h3>مسح الشركة</h3></div>' +
+    '<p class="muted tiny" style="margin:0 0 10px">حذف كل بيانات الشركة من هذا الجهاز والبدء من جديد. لا يمكن التراجع إلا باستيراد نسخة احتياطية.</p>' +
+    '<button class="btn danger" data-act="clear-co">مسح الشركة</button>' +
+  '</div>';
+
+  h += '<div class="card"><div class="card-h"><h3>عن التطبيق</h3></div>' +
+    '<div class="muted tiny">«شركتك» — إدارة الشركة: الموظفون والمسميات والأصول والملكية والتقارير والمستندات.<br>' +
+    'الإصدار 1.0 · يعمل دون إنترنت · البيانات محفوظة على الجهاز.</div>' +
+  '</div>';
+  return h;
+}
+function backupExport(){
+  var txt = JSON.stringify(S);
+  modalOnOk = null;
+  showModal('تصدير نسخة احتياطية',
+    '<p class="muted tiny" style="margin:0 0 8px">انسخ الكود التالي واحفظه. حجمه ' + fmtNum(txt.length) + ' حرف.</p>' +
+    '<div class="field"><textarea id="bk_out" rows="9" readonly>' + esc(txt) + '</textarea></div>' +
+    '<div class="muted tiny">الكود يحتوي بيانات شركتك كاملة، فلا تشاركه مع أحد.</div>',
+    '<button class="btn" data-act="modal-close">إغلاق</button>' +
+    '<button class="btn primary" data-act="backup-copy">نسخ الكود</button>');
+}
+function backupImport(){
+  modalOnOk = null;
+  showModal('استيراد نسخة احتياطية',
+    '<p class="muted tiny" style="margin:0 0 8px">الصق كود النسخة الاحتياطية هنا. سيحل محل بيانات الشركة الحالية.</p>' +
+    '<div class="field"><textarea id="bk_in" rows="9" placeholder="الصق الكود هنا"></textarea></div>',
+    '<button class="btn" data-act="modal-close">إلغاء</button>' +
+    '<button class="btn primary" data-act="backup-do">استيراد</button>');
+}
+
+/* ---------- الأحداث ---------- */
+var simOpen = false;
+function trim(s){ return String(s === null || s === undefined ? '' : s).replace(/^\s+|\s+$/g, ''); }
+function isNum(v){ return typeof v === 'number' && !isNaN(v) && isFinite(v); }
+function titleOptions(){
+  var o = [];
+  for (var i = 0; i < S.titles.length; i++) o.push({v: S.titles[i].id, t: S.titles[i].name + ' — ' + S.titles[i].dept});
+  return o;
+}
+
+function actCreate(){
+  var n = $('s_name').value, o = $('s_owner').value, c = parseFloat($('s_cap').value);
+  if (!trim(n)){ toast('اسم الشركة مطلوب', 'bad'); return; }
+  if (!trim(o)){ toast('اسم المؤسس مطلوب', 'bad'); return; }
+  if (!isNum(c) || c <= 0){ toast('رأس المال يجب أن يكون أكبر من صفر', 'bad'); return; }
+  S = newState(trim(n), trim(o), Math.round(c));
+  save(); view = 'home'; render();
+  toast('تم تأسيس الشركة وتسجيل بياناتها', 'ok');
+}
+function actSkip(el){
+  var n = parseInt(el.getAttribute('data-n'), 10) || 1, i;
+  for (i = 0; i < n; i++) tickDay();
+  save(); simOpen = true; render();
+  toast('تم تقديم تاريخ الشركة ' + n + ' يوم', 'ok');
+}
+function actSimToggle(){
+  if (simTimer){ clearInterval(simTimer); simTimer = null; }
+  else {
+    simTimer = setInterval(function(){
+      if (!S) return;
+      tickDay(); save(); render();
+    }, 2500);
+  }
+  simOpen = true; render();
+}
+function actHire(){
+  if (!S.titles.length){ toast('أضف مسمى وظيفيًا أولًا قبل التعيين', 'bad'); return; }
+  var f = [
+    {k:'name', label:'اسم الموظف', type:'text'},
+    {k:'title', label:'المسمى الوظيفي', type:'select', options: titleOptions(), value: S.titles[0].id},
+    {k:'extra', label:'علاوة أو خصم شهري (ج.م)', type:'number', value:'0', hint:'رقم موجب للعلاوة، وسالب للخصم.'}
+  ];
+  modalFields = f;
+  formModal({
+    title: 'تعيين موظف', submit: 'تعيين', fields: f,
+    onOk: function(v){
+      if (!trim(v.name)) return 'اسم الموظف مطلوب';
+      if (!isNum(v.extra)) return 'قيمة العلاوة أو الخصم غير صحيحة';
+      var t = titleById(v.title);
+      if (!t) return 'اختر مسمى وظيفيًا صحيحًا';
+      S.employees.push({id: uid('e'), name: trim(v.name), titleId: v.title, extra: Math.round(v.extra), hired: Date.now()});
+      addLog('n', 'تم تعيين ' + trim(v.name) + ' على مسمى ' + t.name);
+      save(); render(); toast('تم تعيين الموظف', 'ok');
+      return null;
+    }
+  });
+}
+function actEmpEdit(id){
+  var e = null, i;
+  for (i = 0; i < S.employees.length; i++) if (S.employees[i].id === id) e = S.employees[i];
+  if (!e) return;
+  var f = [
+    {k:'name', label:'اسم الموظف', type:'text', value: e.name},
+    {k:'title', label:'المسمى الوظيفي', type:'select', options: titleOptions(), value: e.titleId},
+    {k:'extra', label:'علاوة أو خصم شهري (ج.م)', type:'number', value: e.extra || 0}
+  ];
+  modalFields = f;
+  formModal({
+    title: 'تعديل بيانات الموظف', submit: 'حفظ', fields: f,
+    onOk: function(v){
+      if (!trim(v.name)) return 'اسم الموظف مطلوب';
+      if (!isNum(v.extra)) return 'قيمة العلاوة أو الخصم غير صحيحة';
+      if (!titleById(v.title)) return 'اختر مسمى وظيفيًا صحيحًا';
+      e.name = trim(v.name); e.titleId = v.title; e.extra = Math.round(v.extra);
+      addLog('n', 'تم تحديث بيانات الموظف ' + e.name);
+      save(); render(); toast('تم حفظ التعديلات', 'ok');
+      return null;
+    }
+  });
+}
+function actEmpBonus(id){
+  var e = null, i;
+  for (i = 0; i < S.employees.length; i++) if (S.employees[i].id === id) e = S.employees[i];
+  if (!e) return;
+  var f = [{k:'amt', label:'قيمة المكافأة (ج.م)', type:'number', min:0, value:'1000'}];
+  modalFields = f;
+  formModal({
+    title: 'مكافأة — ' + e.name, submit: 'صرف المكافأة', fields: f,
+    note: 'تُخصم المكافأة من رصيد الشركة فورًا وتُسجل ضمن المصروفات الأخرى لهذا الشهر.',
+    onOk: function(v){
+      if (!isNum(v.amt) || v.amt <= 0) return 'أدخل قيمة مكافأة أكبر من صفر';
+      var amt = Math.round(v.amt);
+      S.cash -= amt; S.mOther += amt;
+      addLog('b', 'مكافأة للموظف ' + e.name + ' بقيمة ' + moneyTxt(amt));
+      save(); render(); toast('تم صرف المكافأة', 'ok');
+      return null;
+    }
+  });
+}
+function actEmpFire(id){
+  var e = null, i;
+  for (i = 0; i < S.employees.length; i++) if (S.employees[i].id === id) e = S.employees[i];
+  if (!e) return;
+  confirmBox('فصل موظف', 'سيتم إنهاء خدمة <b>' + esc(e.name) + '</b> وإلغاء راتبه من الشهر الحالي. هل تريد المتابعة؟', 'فصل الموظف', function(){
+    for (var j = 0; j < S.employees.length; j++){
+      if (S.employees[j].id === id){ S.employees.splice(j, 1); break; }
+    }
+    addLog('b', 'تم إنهاء خدمة الموظف ' + e.name);
+    save(); render(); toast('تم إنهاء الخدمة', 'ok');
+  });
+}
+function findIn(arr, id){
+  for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+  return null;
+}
+function actTitleAdd(){
+  var f = [
+    {k:'name', label:'اسم المسمى', type:'text'},
+    {k:'dept', label:'القسم', type:'text', value:'الإدارة'},
+    {k:'salary', label:'الراتب الشهري (ج.م)', type:'number', min:0, value:'0'},
+    {k:'daily', label:'الإيراد اليومي للمسمى (ج.م)', type:'number', min:0, value:'0', hint:'يُضاف لكل موظف يشغل المسمى، ويتأثر بمؤشر السوق والتقلب اليومي.'}
+  ];
+  formModal({
+    title: 'إضافة مسمى وظيفي', submit: 'إضافة', fields: f,
+    onOk: function(v){
+      if (!trim(v.name)) return 'اسم المسمى مطلوب';
+      if (!trim(v.dept)) return 'اسم القسم مطلوب';
+      if (!isNum(v.salary) || v.salary < 0) return 'الراتب لا يمكن أن يكون سالبًا';
+      if (!isNum(v.daily) || v.daily < 0) return 'الإيراد اليومي لا يمكن أن يكون سالبًا';
+      S.titles.push({id: uid('t'), name: trim(v.name), dept: trim(v.dept), salary: Math.round(v.salary), daily: Math.round(v.daily)});
+      addLog('n', 'تمت إضافة مسمى ' + trim(v.name) + ' في قسم ' + trim(v.dept));
+      save(); render(); toast('تمت إضافة المسمى', 'ok');
+      return null;
+    }
+  });
+}
+function actTitleEdit(id){
+  var t = findIn(S.titles, id);
+  if (!t) return;
+  var f = [
+    {k:'name', label:'اسم المسمى', type:'text', value: t.name},
+    {k:'dept', label:'القسم', type:'text', value: t.dept},
+    {k:'salary', label:'الراتب الشهري (ج.م)', type:'number', min:0, value: t.salary},
+    {k:'daily', label:'الإيراد اليومي (ج.م)', type:'number', min:0, value: t.daily}
+  ];
+  formModal({
+    title: 'تعديل المسمى', submit: 'حفظ', fields: f,
+    note: 'أي تعديل في الراتب يُطبَّق تلقائيًا على كل موظفي هذا المسمى.',
+    onOk: function(v){
+      if (!trim(v.name)) return 'اسم المسمى مطلوب';
+      if (!trim(v.dept)) return 'اسم القسم مطلوب';
+      if (!isNum(v.salary) || v.salary < 0) return 'الراتب لا يمكن أن يكون سالبًا';
+      if (!isNum(v.daily) || v.daily < 0) return 'الإيراد اليومي لا يمكن أن يكون سالبًا';
+      t.name = trim(v.name); t.dept = trim(v.dept);
+      t.salary = Math.round(v.salary); t.daily = Math.round(v.daily);
+      addLog('n', 'تم تحديث مسمى ' + t.name);
+      save(); render(); toast('تم حفظ المسمى', 'ok');
+      return null;
+    }
+  });
+}
+function actTitleDel(id){
+  var t = findIn(S.titles, id), cnt = 0, i;
+  if (!t) return;
+  for (i = 0; i < S.employees.length; i++) if (S.employees[i].titleId === id) cnt++;
+  if (cnt > 0){ toast('لا يمكن حذف مسمى عليه ' + cnt + ' موظف. انقلهم إلى مسمى آخر أولًا.', 'bad'); return; }
+  confirmBox('حذف مسمى', 'سيتم حذف مسمى <b>' + esc(t.name) + '</b> نهائيًا. هل تريد المتابعة؟', 'حذف', function(){
+    for (var j = 0; j < S.titles.length; j++){
+      if (S.titles[j].id === id){ S.titles.splice(j, 1); break; }
+    }
+    addLog('n', 'تم حذف مسمى ' + t.name);
+    save(); render(); toast('تم حذف المسمى', 'ok');
+  });
+}
+function actAssetBuy(){
+  var f = [
+    {k:'name', label:'اسم الأصل', type:'text', ph:'مثال: سيرفر داخلي'},
+    {k:'price', label:'سعر الشراء (ج.م)', type:'number', min:0, value:'0'},
+    {k:'life', label:'العمر الإنتاجي (شهور)', type:'number', min:1, value:'24', hint:'لا تقل المدة عن شهر واحد.'}
+  ];
+  formModal({
+    title: 'شراء أصل ثابت', submit: 'شراء', fields: f,
+    note: 'يُخصم سعر الشراء من رصيد الشركة فورًا. الرصيد المتاح: ' + moneyTxt(S.cash),
+    onOk: function(v){
+      if (!trim(v.name)) return 'اسم الأصل مطلوب';
+      if (!isNum(v.price) || v.price < 0) return 'سعر الأصل لا يمكن أن يكون سالبًا';
+      if (!isNum(v.life) || v.life < 1) return 'العمر الإنتاجي شهر واحد على الأقل';
+      var price = Math.round(v.price);
+      if (price > S.cash) return 'الرصيد لا يكفي لشراء هذا الأصل';
+      S.assets.push({id: uid('a'), name: trim(v.name), price: price, life: Math.round(v.life), age: 0});
+      S.cash -= price;
+      addLog('n', 'تم شراء أصل ' + trim(v.name) + ' بقيمة ' + moneyTxt(price));
+      save(); render(); toast('تم تسجيل الأصل', 'ok');
+      return null;
+    }
+  });
+}
+function actAssetSell(id){
+  var a = findIn(S.assets, id);
+  if (!a) return;
+  var book = assetBook(a);
+  confirmBox('بيع أصل', 'سيتم بيع <b>' + esc(a.name) + '</b> بقيمته الدفترية ' + moneyTxt(book) + ' ويُضاف المبلغ إلى رصيد الشركة. هل تريد المتابعة؟', 'بيع', function(){
+    for (var j = 0; j < S.assets.length; j++){
+      if (S.assets[j].id === id){ S.assets.splice(j, 1); break; }
+    }
+    S.cash += book;
+    addLog('n', 'تم بيع أصل ' + a.name + ' بقيمة ' + moneyTxt(book));
+    save(); render(); toast('تم بيع الأصل', 'ok');
+  });
+}
+function actInvAdd(){
+  var price = sharePrice();
+  var f = [
+    {k:'name', label:'اسم المستثمر', type:'text'},
+    {k:'shares', label:'عدد الأسهم', type:'number', min:1, value:'1000', hint:'سعر السهم التقديري الحالي: ' + moneyTxt(price)}
+  ];
+  formModal({
+    title: 'إدخال مستثمر', submit: 'إصدار الأسهم', fields: f,
+    note: 'المبلغ يُضاف إلى رصيد الشركة، وترتفع الأسهم المصدرة، وتقل نسبة المؤسس.',
+    onOk: function(v){
+      if (!trim(v.name)) return 'اسم المستثمر مطلوب';
+      if (!isNum(v.shares) || v.shares <= 0 || Math.round(v.shares) !== v.shares) return 'عدد الأسهم يجب أن يكون رقمًا صحيحًا أكبر من صفر';
+      var sh = Math.round(v.shares);
+      var amount = Math.round(sh * price);
+      var found = null, i;
+      for (i = 0; i < S.holders.length; i++) if (S.holders[i].name === trim(v.name)) found = S.holders[i];
+      if (found) found.shares += sh;
+      else S.holders.push({id: uid('h'), name: trim(v.name), shares: sh, got: 0, founder: false});
+      S.totalShares += sh;
+      S.cash += amount;
+      addLog('g', 'تم إدخال مستثمر ' + trim(v.name) + ': ' + fmtNum(sh) + ' سهم بقيمة ' + moneyTxt(amount));
+      save(); render(); toast('تم إصدار الأسهم وإضافة المبلغ للرصيد', 'ok');
+      return null;
+    }
+  });
+}
+function actDivPay(){
+  var total = S.totalShares || 1;
+  var f = [{k:'per', label:'المبلغ لكل سهم (ج.م)', type:'number', min:0, value:'1'}];
+  formModal({
+    title: 'توزيع أرباح', submit: 'توزيع', fields: f,
+    note: 'الإجمالي يُخصم من رصيد الشركة ويُوزع على المساهمين الحاليين بنسبة أسهمهم. الرصيد المتاح: ' + moneyTxt(S.cash),
+    onOk: function(v){
+      if (!isNum(v.per) || v.per <= 0) return 'أدخل مبلغًا أكبر من صفر لكل سهم';
+      var totalPay = Math.round(v.per * total);
+      if (totalPay > S.cash) return 'الإجمالي ' + moneyTxt(totalPay) + ' أكبر من رصيد الشركة';
+      S.cash -= totalPay;
+      for (var i = 0; i < S.holders.length; i++) S.holders[i].got += S.holders[i].shares * v.per;
+      addLog('n', 'توزيع أرباح بإجمالي ' + moneyTxt(totalPay));
+      save(); render(); toast('تم توزيع الأرباح', 'ok');
+      return null;
+    }
+  });
+}
+function actIpo(){
+  confirmBox('الطرح في البورصة', 'ستبدأ إجراءات الطرح ليصبح للسهم سعر متداول، وتُعلن الأسهم المتداولة. هل تريد المتابعة؟', 'بدء الطرح', function(){
+    S.listed = true;
+    addLog('g', 'بدأت إجراءات الطرح في البورصة');
+    save(); render(); toast('تم بدء إجراءات الطرح', 'ok');
+  });
+}
+function actCliAdd(){
+  var f = [
+    {k:'client', label:'اسم العميل', type:'text'},
+    {k:'value', label:'قيمة العقد (ج.م)', type:'number', min:0, value:'0'},
+    {k:'months', label:'مدة العقد (شهور)', type:'number', min:1, value:'6'}
+  ];
+  formModal({
+    title: 'عقد عميل جديد', submit: 'إنشاء العقد', fields: f,
+    onOk: function(v){
+      if (!trim(v.client)) return 'اسم العميل مطلوب';
+      if (!isNum(v.value) || v.value <= 0) return 'قيمة العقد يجب أن تكون أكبر من صفر';
+      if (!isNum(v.months) || v.months < 1) return 'المدة شهر واحد على الأقل';
+      S.contracts.unshift({id: uid('c'), client: trim(v.client), value: Math.round(v.value), months: Math.round(v.months), ts: Date.now()});
+      if (S.contracts.length > 40) S.contracts.pop();
+      addLog('n', 'تم إنشاء عقد مع العميل ' + trim(v.client) + ' بقيمة ' + moneyTxt(v.value));
+      save(); render(); toast('تم إنشاء العقد', 'ok');
+      return null;
+    }
+  });
+}
+function actSettingsSave(){
+  var n = $('st_name').value, ac = $('st_activity').value;
+  var rent = parseFloat($('st_rent').value), utils = parseFloat($('st_utils').value), tax = parseFloat($('st_tax').value);
+  if (!trim(n)){ toast('اسم الشركة مطلوب', 'bad'); return; }
+  if (!trim(ac)){ toast('النشاط مطلوب', 'bad'); return; }
+  if (!isNum(rent) || rent < 0){ toast('الإيجار لا يمكن أن يكون سالبًا', 'bad'); return; }
+  if (!isNum(utils) || utils < 0){ toast('المرافق لا يمكن أن تكون سالبة', 'bad'); return; }
+  if (!isNum(tax) || tax < 0 || tax > 100){ toast('نسبة الضريبة يجب أن تكون بين 0 و100', 'bad'); return; }
+  S.name = trim(n); S.activity = trim(ac);
+  S.rent = Math.round(rent); S.utils = Math.round(utils); S.taxRate = tax;
+  addLog('n', 'تم تحديث إعدادات الشركة');
+  save(); render(); toast('تم حفظ الإعدادات', 'ok');
+}
+function actBackupCopy(){
+  var el = $('bk_out');
+  if (!el) return;
+  el.focus(); el.select();
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  toast(ok ? 'تم نسخ الكود' : 'اختر الكود وانسخه يدويًا', ok ? 'ok' : 'bad');
+}
+function actBackupDo(){
+  var raw = $('bk_in') ? $('bk_in').value : '';
+  if (!trim(raw)){ toast('الصق كود النسخة أولًا', 'bad'); return; }
+  var st = null;
+  try { st = JSON.parse(raw); } catch (e) { toast('الكود غير صالح — تأكد من نسخه كاملًا', 'bad'); return; }
+  if (!st || !st.name || !st.employees || !st.titles || !st.assets){
+    toast('الكود لا يحتوي بيانات شركة صالحة', 'bad'); return;
+  }
+  confirmBox('تأكيد الاستيراد', 'سيتم استبدال بيانات الشركة الحالية ببيانات النسخة الاحتياطية. هل تريد المتابعة؟', 'استيراد', function(){
+    S = st;
+    if (!S.holders || !S.holders.length) S.holders = [{id:'h1', name: S.owner, shares: S.totalShares, got: 0, founder: true}];
+    if (!S.contracts) S.contracts = [];
+    if (!S.log) S.log = [];
+    if (!S.series) S.series = [S.cash];
+    if (!S.reports) S.reports = [];
+    if (typeof S.listed !== 'boolean') S.listed = false;
+    S.lastTs = Date.now();
+    save(); view = 'home'; render(); toast('تم استيراد النسخة', 'ok');
+  });
+}
+function actClearCo(){
+  confirmBox('مسح الشركة', 'سيتم حذف كل بيانات الشركة من هذا الجهاز نهائيًا. لا يمكن التراجع إلا باستيراد نسخة احتياطية. هل تريد المتابعة؟', 'مسح نهائي', function(){
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    S = null; view = 'home'; render(); toast('تم مسح بيانات الشركة', 'ok');
+  });
+}
+
+/* ---------- ربط الأحداث ---------- */
+var ACTIONS = {
+  'tab': function(el){ view = el.getAttribute('data-v'); openDocId = null; render(); window.scrollTo(0, 0); },
+  'modal-close': function(){ closeModal(); },
+  'modal-submit': function(){ modalSubmit(); },
+  'create': function(){ actCreate(); },
+  'skip': function(el){ actSkip(el); },
+  'simtoggle': function(){ actSimToggle(); },
+  'hire': function(){ actHire(); },
+  'emp-edit': function(el){ actEmpEdit(el.getAttribute('data-id')); },
+  'emp-bonus': function(el){ actEmpBonus(el.getAttribute('data-id')); },
+  'emp-fire': function(el){ actEmpFire(el.getAttribute('data-id')); },
+  'title-add': function(){ actTitleAdd(); },
+  'title-edit': function(el){ actTitleEdit(el.getAttribute('data-id')); },
+  'title-del': function(el){ actTitleDel(el.getAttribute('data-id')); },
+  'asset-buy': function(){ actAssetBuy(); },
+  'asset-sell': function(el){ actAssetSell(el.getAttribute('data-id')); },
+  'inv-add': function(){ actInvAdd(); },
+  'div-pay': function(){ actDivPay(); },
+  'ipo': function(){ actIpo(); },
+  'cli-add': function(){ actCliAdd(); },
+  'doc-open': function(el){ openDocId = el.getAttribute('data-id'); view = 'doc'; render(); window.scrollTo(0, 0); },
+  'doc-back': function(){ view = 'docs'; openDocId = null; render(); window.scrollTo(0, 0); },
+  'doc-print': function(){ window.print(); },
+  'settings-save': function(){ actSettingsSave(); },
+  'backup-export': function(){ backupExport(); },
+  'backup-import': function(){ backupImport(); },
+  'backup-copy': function(){ actBackupCopy(); },
+  'backup-do': function(){ actBackupDo(); },
+  'clear-co': function(){ actClearCo(); }
+};
+
+function onClick(ev){
+  var el = ev.target;
+  while (el && el !== document.body && !(el.getAttribute && el.getAttribute('data-act'))) el = el.parentNode;
+  if (!el || el === document.body || !el.getAttribute) return;
+  var act = el.getAttribute('data-act');
+  if (act === 'modal-bg' && ev.target !== el) return;
+  var fn = ACTIONS[act];
+  if (!fn) return;
+  if (el.tagName === 'A') ev.preventDefault();
+  fn(el, ev);
+}
+function checkAbsence(){
+  if (!S) return;
+  var d = settle();
+  if (d > 0){ render(); toast('اتضاف ' + d + ' يوم إلى تاريخ الشركة أثناء غيابك', 'ok'); }
+}
+function init(){
+  S = load();
+  if (S){
+    var d = settle();
+    view = 'home';
+    render();
+    if (d > 0) toast('اتضاف ' + d + ' يوم إلى تاريخ الشركة أثناء غيابك', 'ok');
+  } else {
+    renderStart();
+  }
+  document.addEventListener('click', onClick, false);
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) checkAbsence();
+  }, false);
+  window.addEventListener('focus', checkAbsence, false);
+  setInterval(checkAbsence, 60000);
+}
+if (typeof document !== 'undefined' && document.getElementById){
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init, false);
+  } else {
+    init();
+  }
+}
+</script>
+</body>
+</html>
