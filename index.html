@@ -244,7 +244,7 @@ function newState(name, owner, capital){
     titles: t, employees: e, assets: a,
     holders: [{id:'h1', name: owner, shares: 10000, got: 0, founder: true}],
     reports: [], log: [{d:'يوم 1', t:'تم تأسيس الشركة برأس مال ' + moneyTxt(capital), k:'g', ts: now}],
-    contracts: [], listed: false, v: 1
+    contracts: [], listed: false, shareLog: [], v: 2
   };
 }
 
@@ -305,6 +305,25 @@ function sharePrice(){
   return v < 0 ? 0 : v;
 }
 function companyValue(){ return sharePrice() * S.totalShares; }
+function founderHolder(){
+  for (var i = 0; i < S.holders.length; i++) if (S.holders[i].founder) return S.holders[i];
+  return S.holders[0] || null;
+}
+function holderOfEmp(empId){
+  for (var i = 0; i < S.holders.length; i++) if (S.holders[i].employee === empId) return S.holders[i];
+  return null;
+}
+function addShareEvent(kind, label, shares, price, to){
+  var f = founderHolder();
+  var pct = (f && S.totalShares) ? (f.shares / S.totalShares * 100) : 0;
+  S.shareLog.unshift({
+    ts: Date.now(), kind: kind, label: label, shares: Math.round(shares),
+    price: Math.round(price), to: to, totalAfter: S.totalShares,
+    founderPct: Math.round(pct * 10) / 10
+  });
+  while (S.shareLog.length > 100) S.shareLog.pop();
+  addLog('n', label + ' — ' + fmtNum(shares) + ' سهم — إجمالي الأسهم ' + fmtNum(S.totalShares));
+}
 function totalTaxPaid(){
   var s = 0;
   for (var i = 0; i < S.reports.length; i++) s += S.reports[i].tax;
@@ -337,6 +356,7 @@ function load(){
     if (!st || !st.name) return null;
     if (!st.holders || !st.holders.length) st.holders = [{id:'h1', name: st.owner, shares: st.totalShares, got: 0, founder: true}];
     if (!st.contracts) st.contracts = [];
+    if (!st.shareLog) st.shareLog = [];
     if (typeof st.listed !== 'boolean') st.listed = false;
     if (!st.activity) st.activity = 'خدمات البرمجيات والتقنية';
     return st;
@@ -456,6 +476,7 @@ function toast(msg, kind){
   d.className = 'toast' + (kind ? ' ' + kind : '');
   d.innerHTML = msg;
   root.appendChild(d);
+  while (root.children.length > 2) root.removeChild(root.children[0]);
   setTimeout(function(){ if (d.parentNode) d.parentNode.removeChild(d); }, 3600);
 }
 
@@ -769,12 +790,15 @@ function viewEmp(){
     var base = t ? t.salary : 0;
     var extra = e.extra || 0;
     var exTxt = extra === 0 ? 'بدون علاوة' : (extra > 0 ? 'علاوة ' + moneyTxt(extra) : 'خصم ' + moneyTxt(-extra));
+    var eh = holderOfEmp(e.id);
+    var shTxt = eh ? ' · أسهم: ' + fmtNum(eh.shares) + ' (' + (S.totalShares ? (eh.shares / S.totalShares * 100).toFixed(1) : '0') + '%)' : '';
     h += '<div class="lrow" style="align-items:flex-start">' +
       '<div class="main"><div class="t">' + esc(e.name) + '</div>' +
-        '<div class="s">' + esc(t ? t.name : 'بدون مسمى') + ' · الأساسي ' + moneyTxt(base) + ' · ' + esc(exTxt) + '</div>' +
+        '<div class="s">' + esc(t ? t.name : 'بدون مسمى') + ' · الأساسي ' + moneyTxt(base) + ' · ' + esc(exTxt) + esc(shTxt) + '</div>' +
         '<div class="acts">' +
           '<button class="btn sm" data-act="emp-edit" data-id="' + esc(e.id) + '">تعديل</button>' +
           '<button class="btn sm" data-act="emp-bonus" data-id="' + esc(e.id) + '">مكافأة</button>' +
+          '<button class="btn sm" data-act="emp-grant" data-id="' + esc(e.id) + '">أسهم</button>' +
           '<button class="btn sm danger" data-act="emp-fire" data-id="' + esc(e.id) + '">فصل</button>' +
         '</div></div>' +
       '<div class="end"><div class="v">' + money(empSalary(e)) + '</div><div class="s">شهريًا</div></div>' +
@@ -889,10 +913,30 @@ function viewOwn(){
   }
   h += '</div>';
 
-  h += '<details class="sim"><summary>خيارات متقدمة — تمويل مقابل حصة</summary><div class="body">' +
-    '<p class="muted tiny" style="margin:10px 0">إدخال مستثمر اختياري: يشتري أسهمًا بسعر السهم التقديري الحالي، فيدخل المبلغ إلى رصيد الشركة وترتفع الأسهم المصدرة، وتقل نسبة المؤسس.</p>' +
-    '<button class="btn sm" data-act="inv-add">إدخال مستثمر</button>' +
-  '</div></details>';
+  h += '<div class="card"><div class="card-h"><h3>إدارة الأسهم</h3></div>' +
+    '<div class="btnrow">' +
+      '<button class="btn sm" data-act="inv-add">جولة تمويل</button>' +
+      '<button class="btn sm" data-act="emp-grant">منح أسهم لموظف</button>' +
+      '<button class="btn sm" data-act="cap-raise">رسملة أرباح</button>' +
+      '<button class="btn sm" data-act="split">تجزئة الأسهم</button>' +
+    '</div>' +
+    '<div class="muted tiny" style="margin-top:12px">كل حركة تُسجَّل في سجل حركات الملكية وفي أحداث الشركة، وتُحدَّث بها نسبة المؤسس وإجمالي الأسهم.</div>' +
+  '</div>';
+
+  h += '<div class="card"><div class="card-h"><h3>سجل حركات الملكية</h3>' +
+    (S.shareLog.length > 8 ? '<button class="btn sm" data-act="sharelog-all">عرض الكل</button>' : '') + '</div>';
+  if (!S.shareLog.length){
+    h += '<div class="muted tiny">لا توجد حركات على الأسهم بعد. المؤسس يملك كل الأسهم المصدرة عند التأسيس.</div>';
+  }
+  for (i = 0; i < S.shareLog.length && i < 8; i++){
+    var ev = S.shareLog[i];
+    h += '<div class="lrow" style="align-items:flex-start"><div class="main">' +
+      '<div class="t">' + esc(ev.label) + '</div>' +
+      '<div class="s">' + esc(dateShort(ev.ts)) + ' · ' + esc(ev.to) + ' · <span class="num">' + fmtNum(ev.shares) + '</span> سهم · سعر ' + moneyTxt(ev.price) + '</div>' +
+      '<div class="s">إجمالي الأسهم بعدها <span class="num">' + fmtNum(ev.totalAfter) + '</span> · نسبة المؤسس <span class="num">' + ev.founderPct + '%</span></div>' +
+    '</div></div>';
+  }
+  h += '</div>';
 
   if (val >= 5000000){
     h += '<div class="card"><div class="card-h"><h3>الطرح في البورصة</h3></div>';
@@ -1116,7 +1160,7 @@ function viewSettings(){
 
   h += '<div class="card"><div class="card-h"><h3>عن التطبيق</h3></div>' +
     '<div class="muted tiny">«شركتك» — إدارة الشركة: الموظفون والمسميات والأصول والملكية والتقارير والمستندات.<br>' +
-    'الإصدار 1.0 · يعمل دون إنترنت · البيانات محفوظة على الجهاز.</div>' +
+    'الإصدار 1.2 · يعمل دون إنترنت · البيانات محفوظة على الجهاز.</div>' +
   '</div>';
   return h;
 }
@@ -1356,7 +1400,7 @@ function actInvAdd(){
     {k:'shares', label:'عدد الأسهم', type:'number', min:1, value:'1000', hint:'سعر السهم التقديري الحالي: ' + moneyTxt(price)}
   ];
   formModal({
-    title: 'إدخال مستثمر', submit: 'إصدار الأسهم', fields: f,
+    title: 'جولة تمويل — إصدار أسهم لمستثمر', submit: 'إصدار الأسهم', fields: f,
     note: 'المبلغ يُضاف إلى رصيد الشركة، وترتفع الأسهم المصدرة، وتقل نسبة المؤسس.',
     onOk: function(v){
       if (!trim(v.name)) return 'اسم المستثمر مطلوب';
@@ -1369,11 +1413,109 @@ function actInvAdd(){
       else S.holders.push({id: uid('h'), name: trim(v.name), shares: sh, got: 0, founder: false});
       S.totalShares += sh;
       S.cash += amount;
-      addLog('g', 'تم إدخال مستثمر ' + trim(v.name) + ': ' + fmtNum(sh) + ' سهم بقيمة ' + moneyTxt(amount));
+      addShareEvent('تمويل', 'جولة تمويل — ' + trim(v.name), sh, price, trim(v.name));
       save(); render(); toast('تم إصدار الأسهم وإضافة المبلغ للرصيد', 'ok');
       return null;
     }
   });
+}
+function empOptions(){
+  var o = [];
+  for (var i = 0; i < S.employees.length; i++) o.push({v: S.employees[i].id, t: S.employees[i].name});
+  return o;
+}
+function actEmpGrant(empId){
+  if (!S.employees.length){ toast('لا يوجد موظفون. عيّن موظفًا أولًا.', 'bad'); return; }
+  var f0 = founderHolder();
+  var avail = f0 ? f0.shares : 0;
+  var f = [
+    {k:'emp', label:'الموظف', type:'select', options: empOptions(), value: empId || S.employees[0].id},
+    {k:'shares', label:'عدد الأسهم الممنوحة', type:'number', min:1, value:'100', hint:'تُخصم من أسهم المؤسس. المتاح: ' + fmtNum(avail) + ' سهم من ' + fmtNum(S.totalShares)}
+  ];
+  formModal({
+    title: 'منح أسهم لموظف', submit: 'منح', fields: f,
+    note: 'الأسهم تُنقل من حصة المؤسس إلى الموظف، فلا يتغير إجمالي الأسهم. تظهر في كشف الموظف وفي هيكل الملكية.',
+    onOk: function(v){
+      if (!isNum(v.shares) || v.shares <= 0 || Math.round(v.shares) !== v.shares) return 'عدد الأسهم يجب أن يكون رقمًا صحيحًا أكبر من صفر';
+      var emp = null, i;
+      for (i = 0; i < S.employees.length; i++) if (S.employees[i].id === v.emp) emp = S.employees[i];
+      if (!emp) return 'اختر موظفًا صحيحًا';
+      var sh = Math.round(v.shares);
+      var fh = founderHolder();
+      if (!fh) return 'لا يوجد مساهم مؤسس';
+      if (sh > fh.shares) return 'أسهم المؤسس لا تكفي (' + fmtNum(fh.shares) + ' سهم متاح)';
+      var price = sharePrice();
+      fh.shares -= sh;
+      var hh = holderOfEmp(emp.id);
+      if (hh) hh.shares += sh;
+      else S.holders.push({id: uid('h'), name: emp.name, shares: sh, got: 0, founder: false, employee: emp.id});
+      addShareEvent('منح موظف', 'منح أسهم — ' + emp.name, sh, price, emp.name);
+      save(); render(); toast('تم منح الأسهم للموظف', 'ok');
+      return null;
+    }
+  });
+}
+function actCapRaise(){
+  var total = S.totalShares || 1;
+  var f = [
+    {k:'shares', label:'عدد الأسهم الجديدة', type:'number', min:1, value: String(Math.round(total / 10)), hint:'تُصدر مجانًا لكل المساهمين بنسبة ملكيتهم. إجمالي الأسهم الحالي: ' + fmtNum(total)}
+  ];
+  formModal({
+    title: 'رسملة أرباح وإصدار أسهم', submit: 'إصدار', fields: f,
+    note: 'تُحوَّل أرباح محتجزة إلى رأس مال: تُصدر أسهم جديدة لكل المساهمين بنفس نسبتهم، فلا تتغير النسب، ويزيد عدد الأسهم ويقل سعر السهم.',
+    onOk: function(v){
+      if (!isNum(v.shares) || v.shares <= 0 || Math.round(v.shares) !== v.shares) return 'عدد الأسهم يجب أن يكون رقمًا صحيحًا أكبر من صفر';
+      var add = Math.round(v.shares);
+      if (add > total * 10) return 'الحد الأقصى في المرة الواحدة عشرة أضعاف الأسهم الحالية';
+      var orig = [], i, sum = 0;
+      for (i = 0; i < S.holders.length; i++) orig.push(S.holders[i].shares);
+      for (i = 0; i < S.holders.length; i++){
+        var nw = Math.floor(orig[i] * add / total);
+        S.holders[i].shares = orig[i] + nw;
+        sum += nw;
+      }
+      var fh = founderHolder();
+      if (fh) fh.shares += (add - sum);
+      S.totalShares = total + add;
+      addShareEvent('رسملة', 'رسملة أرباح وإصدار أسهم', add, sharePrice(), 'كل المساهمين');
+      save(); render(); toast('تمت رسملة الأرباح وإصدار الأسهم', 'ok');
+      return null;
+    }
+  });
+}
+function actSplit(){
+  var total = S.totalShares || 1;
+  var f = [
+    {k:'n', label:'كل سهم يتحول إلى', type:'number', min:2, value:'2', hint:'مثال: 2 يعني تجزئة كل سهم إلى سهمين، فيتضاعف العدد ويقل السعر للنصف. إجمالي الأسهم الحالي: ' + fmtNum(total)}
+  ];
+  formModal({
+    title: 'تجزئة الأسهم', submit: 'تنفيذ التجزئة', fields: f,
+    note: 'عدد الأسهم يتضاعف والسعر يقل بنفس النسبة، وقيمة الشركة وقيمة كل حصة لا تتغير.',
+    onOk: function(v){
+      if (!isNum(v.n) || v.n < 2 || Math.round(v.n) !== v.n) return 'أدخل رقمًا صحيحًا 2 أو أكثر';
+      var n = Math.round(v.n);
+      if (n > 100) return 'الحد الأقصى للتجزئة 100 ضعف';
+      var i;
+      for (i = 0; i < S.holders.length; i++) S.holders[i].shares = S.holders[i].shares * n;
+      S.totalShares = total * n;
+      addShareEvent('تجزئة', 'تجزئة الأسهم 1 إلى ' + n, total * (n - 1), sharePrice(), 'كل المساهمين');
+      save(); render(); toast('تمت تجزئة الأسهم', 'ok');
+      return null;
+    }
+  });
+}
+function sharelogAll(){
+  var h = '';
+  for (var i = 0; i < S.shareLog.length; i++){
+    var ev = S.shareLog[i];
+    h += '<div class="lrow" style="align-items:flex-start"><div class="main">' +
+      '<div class="t">' + esc(ev.label) + '</div>' +
+      '<div class="s">' + esc(dateAr(ev.ts)) + ' · ' + esc(ev.to) + ' · <span class="num">' + fmtNum(ev.shares) + '</span> سهم · سعر ' + moneyTxt(ev.price) + '</div>' +
+      '<div class="s">إجمالي الأسهم بعدها <span class="num">' + fmtNum(ev.totalAfter) + '</span> · نسبة المؤسس <span class="num">' + ev.founderPct + '%</span></div>' +
+    '</div></div>';
+  }
+  modalOnOk = null;
+  showModal('سجل حركات الملكية', h || '<div class="muted">لا توجد حركات.</div>', '<button class="btn block" data-act="modal-close">إغلاق</button>');
 }
 function actDivPay(){
   var total = S.totalShares || 1;
@@ -1453,6 +1595,7 @@ function actBackupDo(){
     S = st;
     if (!S.holders || !S.holders.length) S.holders = [{id:'h1', name: S.owner, shares: S.totalShares, got: 0, founder: true}];
     if (!S.contracts) S.contracts = [];
+    if (!S.shareLog) S.shareLog = [];
     if (!S.log) S.log = [];
     if (!S.series) S.series = [S.cash];
     if (!S.reports) S.reports = [];
@@ -1487,6 +1630,10 @@ var ACTIONS = {
   'asset-buy': function(){ actAssetBuy(); },
   'asset-sell': function(el){ actAssetSell(el.getAttribute('data-id')); },
   'inv-add': function(){ actInvAdd(); },
+  'emp-grant': function(el){ actEmpGrant(el.getAttribute('data-id')); },
+  'cap-raise': function(){ actCapRaise(); },
+  'split': function(){ actSplit(); },
+  'sharelog-all': function(){ sharelogAll(); },
   'div-pay': function(){ actDivPay(); },
   'ipo': function(){ actIpo(); },
   'cli-add': function(){ actCliAdd(); },
