@@ -9,6 +9,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{background:#F5F7FA;color:#0B2545;font-family:-apple-system,"Segoe UI",Roboto,Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%;padding-bottom:124px}
+.nw{white-space:nowrap}
 .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;display:inline-block;font-feature-settings:"tnum" 1}
 h1,h2,h3,h4{margin:0;font-weight:700;color:#0B2545}
 button{font-family:inherit}
@@ -907,7 +908,7 @@ function viewOwn(){
     h += '<div class="lrow">' +
       '<div class="main"><div class="t">' + esc(ho.name) + (ho.founder ? ' <span class="pill">المؤسس</span>' : '') + '</div>' +
         '<div class="s"><span class="num">' + fmtNum(ho.shares) + '</span> سهم · <span class="num">' + p2.toFixed(1) + '%</span>' +
-        ' · أرباح مستلمة ' + moneyTxt(ho.got) + '</div></div>' +
+        ' · <span class="nw">أرباح مستلمة ' + moneyTxt(ho.got) + '</span></div></div>' +
       '<div class="end"><div class="v">' + money(ho.shares * price) + '</div><div class="s">قيمة الحصة</div></div>' +
     '</div>';
   }
